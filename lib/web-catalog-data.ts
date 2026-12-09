@@ -4015,19 +4015,6 @@ export const webCatalogFamilies: WebCatalogFamily[] = [
           "launchedAt": "2026-11-04"
         },
         {
-          "slug": "sidebar-workspace-sidebar",
-          "name": "Workspace sidebar",
-          "description": "Searchable grouped AnimatedSidebar navigation with workspace switching, host selection, icon collapse, account footer and mobile sheet.",
-          "file": "components/motion/workspace-navigation.tsx",
-          "previewKey": "SidebarWorkspacePreview",
-          "previewFile": "components/previews/blocks/sidebar-workspace-sidebar.preview.tsx",
-          "usageFile": "components/previews/blocks/sidebar-workspace-sidebar.preview.tsx",
-          "installSlug": "sidebar-workspace-sidebar",
-          "author": "asharca",
-          "badge": "new",
-          "launchedAt": "2026-11-04"
-        },
-        {
           "slug": "sidebar-off-canvas-sidebar",
           "name": "Off-canvas sidebar",
           "description": "Flat searchable navigation with complete desktop off-canvas collapse and existing mobile portal/focus trap.",
