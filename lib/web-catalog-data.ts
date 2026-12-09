@@ -7586,7 +7586,7 @@ export const webCatalogDates: Record<string, { publishedAt: string; updatedAt: s
   },
   "motion/table": {
     "publishedAt": "2026-07-01",
-    "updatedAt": "2026-11-06"
+    "updatedAt": "2026-12-09"
   },
   "blocks/newsletter": {
     "publishedAt": "2026-11-04",
@@ -7714,11 +7714,11 @@ export const webCatalogDates: Record<string, { publishedAt: string; updatedAt: s
   },
   "blocks/data-tables": {
     "publishedAt": "2026-11-04",
-    "updatedAt": "2026-11-06"
+    "updatedAt": "2026-12-09"
   },
   "blocks/crypto-markets": {
     "publishedAt": "2026-11-04",
-    "updatedAt": "2026-11-06"
+    "updatedAt": "2026-12-09"
   },
   "blocks/tokenomics": {
     "publishedAt": "2026-11-04",
@@ -7786,7 +7786,7 @@ export const webCatalogDates: Record<string, { publishedAt: string; updatedAt: s
   },
   "blocks/dashboards": {
     "publishedAt": "2026-11-04",
-    "updatedAt": "2026-11-06"
+    "updatedAt": "2026-12-09"
   },
   "blocks/crypto-agent": {
     "publishedAt": "2026-11-04",
