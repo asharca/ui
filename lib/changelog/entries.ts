@@ -12,12 +12,12 @@ export const changelogEntries: ChangelogEntry[] = [
     items: [
       {
         type: "improved",
-        text: "Workspace Shell drops its tab bar slot and the openWorkspaceWindow helper; its demo switches views from the sidebar. Workspace Tab Bar is now a standalone component placed above any content surface.",
+        text: "Workspace Shell drops its tab bar slot and the openWorkspaceWindow helper; its demo switches views from the sidebar. Workspace Tab Bar is now a standalone component placed above any content surface. Workspace Sidebar groups now sit as close together as their rows, and the demo's second-level items no longer show icons.",
         component: "workspace-shell",
       },
       {
         type: "fixed",
-        text: "Table no longer leaves a blank column on the right while a width-less column can take the remaining space, and the sticky header's band continues under a classic vertical scrollbar instead of ending in a notch.",
+        text: "Table no longer leaves a blank column on the right while a width-less column can take the remaining space. Its scrollbars now overlay the rows and hide until hover or scrolling, so a classic scrollbar no longer pushes a gutter beside the header; the thumbs can be dragged.",
         component: "table",
       },
     ],

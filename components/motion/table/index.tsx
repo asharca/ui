@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Checkbox } from "@/components/motion/checkbox";
 import { cn } from "@/lib/utils";
 import { EditableCell } from "./editable-cell";
+import { OverlayScrollbars } from "./overlay-scrollbars";
 import { RowHandle } from "./row-handle";
 import { SkeletonRows } from "./skeleton-rows";
 import { TableHeader } from "./table-header";
@@ -277,25 +278,15 @@ export function Table<T>({
   return (
     <div
       className={cn(
-        "w-full overflow-hidden border border-border bg-background text-sm",
+        "group/scroller relative w-full overflow-hidden border border-border bg-background text-sm",
         className,
       )}
     >
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="overflow-auto"
-        style={{
-          height,
-          // A classic scrollbar's gutter sits beside the sticky header, not
-          // under it; paint the header band and its rule across the gutter so
-          // the bar does not read as a blank notch at the header's end.
-          backgroundImage:
-            "linear-gradient(var(--border), var(--border)), linear-gradient(var(--muted), var(--muted))",
-          backgroundPosition: `0 ${rowHeight - 1}px, 0 0`,
-          backgroundSize: `100% 1px, 100% ${rowHeight}px`,
-          backgroundRepeat: "no-repeat",
-        }}
+        className="overflow-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        style={{ height }}
       >
         <table
           className={cn("border-collapse", sized ? "w-max" : undefined)}
@@ -460,6 +451,7 @@ export function Table<T>({
           </tbody>
         </table>
       </div>
+      <OverlayScrollbars scrollRef={scrollRef} topInset={rowHeight} />
       {hasRowMenu && activeRow ? (
         <RowHandle
           rowEl={activeRowEl}
