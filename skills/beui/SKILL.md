@@ -37,12 +37,12 @@ ChatApp, buttons, menus and message components.
 
 | Component | What it adds | Local install entry |
 | --- | --- | --- |
-| `WorkspaceShell` | Shared chrome and an inset content surface, with sidebar, tab bar, header and footer slots | `workspace-shell` |
+| `WorkspaceShell` | Shared chrome and an inset content surface, with sidebar, header and footer slots | `workspace-shell` |
 | `WorkspaceSidebar` | Grouped navigation composed from beUI AnimatedSidebar | Included with `workspace-shell` |
-| `WorkspaceTabBar` | Surface-connected browser-like tabs with pin, close, reorder and window callbacks | `workspace-tab-bar` |
+| `WorkspaceTabBar` | Browser-like tabs with pin, close, reorder and window callbacks; place above any content surface | `workspace-tab-bar` |
 
 `WorkspaceShell` accepts beUI sidebar provider props such as `open`, `defaultOpen`
-and `onOpenChange`, plus `sidebar`, `tabBar`, `mobileHeader`, `header`, `footer`,
+and `onOpenChange`, plus `sidebar`, `mobileHeader`, `header`, `footer`,
 `scroll` and `contentProps`. Give the container an explicit height.
 
 `WorkspaceSidebar` accepts `groups`, `activeId`, `onSelect`, `title` and `footer`.

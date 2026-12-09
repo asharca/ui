@@ -28,8 +28,6 @@ export async function buildPages() {
   const redirects = await serverConfig.default.redirects?.() ?? [];
   await writeFile(path.join(stage, "next.config.mjs"), `export default { output: 'export', basePath: ${JSON.stringify(basePath)}, trailingSlash: true, reactStrictMode: true, images: { unoptimized: true, remotePatterns: [{ protocol: 'https', hostname: 'images.unsplash.com' }] }, experimental: { cpus: 2, staticGenerationMaxConcurrency: 1 }, staticPageGenerationTimeout: 300 };\n`);
   await writeFile(path.join(stage, "app/components/page.tsx"), `import CategoryPage from './[category]/page';\nexport default function Page() { return <CategoryPage params={Promise.resolve({ category: 'motion' })} />; }\n`);
-  await writeFile(path.join(stage, "app/workspace/page.tsx"), `import { Suspense } from 'react';\nimport WorkspacePageClient from './workspace-page-client';\nexport const metadata = { title: 'Asharca Workspace', robots: { index: false, follow: false } };\nexport default function Page() { return <Suspense fallback={<p>Loading workspace…</p>}><WorkspacePageClient /></Suspense>; }\n`);
-  await writeFile(path.join(stage, "app/workspace/workspace-page-client.tsx"), `'use client';\nimport { useSearchParams } from 'next/navigation';\nimport { WorkspaceDemo } from '@/components/previews/blocks/workspace-shell.preview';\nexport default function WorkspacePageClient() { const params = useSearchParams(); return <WorkspaceDemo fullPage detachedKey={params.get('window') ?? undefined} />; }\n`);
   async function transformDirectory(directory: string) {
     for (const entry of await readdir(directory, { withFileTypes: true })) {
       const file = path.join(directory, entry.name);

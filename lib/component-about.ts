@@ -53,15 +53,15 @@ export const componentAbout: Partial<Record<string, ComponentAbout>> = {
     ],
   },
   "workspace-shell": {
-    overview: "Workspace Shell is Asharca's inset application layout, composed with beUI Animated Sidebar and Workspace Tab Bar. It supplies shared chrome, a collapsible navigation area, content scroll slots and a connected tab surface while the host owns page data, active tabs and persistence.",
+    overview: "Workspace Shell is Asharca's inset application layout, composed with beUI Animated Sidebar. It supplies shared chrome, a collapsible navigation area, header and footer slots and a scrollable content surface while the host owns page data, the active view and persistence.",
     useWhen: [
-      "An editor or dashboard needs sidebar navigation alongside several open views.",
-      "A workspace should keep document state while users switch tabs.",
+      "An editor or dashboard needs sidebar navigation beside a single content surface.",
+      "A workspace should keep drafts while users move between sidebar destinations.",
       "An application needs a full-height shell with either content scrolling or an editor-owned viewport.",
     ],
-    accessibility: "The shell composes beUI's keyboard-accessible sidebar and focus-managed mobile sheet. Workspace tabs expose keyboard selection and reordering, and reduced motion removes the travelling selection surface. The host must label its content and provide an explicit outer height.",
+    accessibility: "The shell composes beUI's keyboard-accessible sidebar and focus-managed mobile sheet. The host must label its content and provide an explicit outer height.",
     faq: [
-      { question: "Does Workspace Shell manage application state?", answer: "No. The host controls the active tab, order, document data and saving. The example keeps panels mounted with hidden and inert so switching views does not lose local drafts." },
+      { question: "Does Workspace Shell manage application state?", answer: "No. The host controls the active view, document data and saving. The example keeps drafts in host state so moving between sidebar destinations does not lose them." },
       { question: "How do I control scrolling?", answer: "Give the shell an explicit height, such as h-dvh. Use scroll=content for an independently scrolling content area or scroll=none when an editor or chat owns its scrolling." },
       { question: "How do I install the Asharca workspace components?", answer: "Use this site's workspace-shell registry JSON or export it with scripts/export-component.ts from the Asharca source checkout. It is not published as @beui/workspace-shell in the official registry." },
     ],
@@ -77,7 +77,7 @@ export const componentAbout: Partial<Record<string, ComponentAbout>> = {
     faq: [
       { question: "Which tabs can be closed?", answer: "Pinned or non-closable tabs and the final remaining tab do not trigger the close callback. The host decides how to handle eligible close requests, including unsaved changes." },
       { question: "Can tabs move across the pinned boundary?", answer: "No. Drag and keyboard reordering remain within their pinned or unpinned group. Pinning is a separate host-controlled action." },
-      { question: "Does opening a new window remove the original tab?", answer: "No. onOpenInNewWindow emits a host callback. The optional same-origin openWorkspaceWindow helper must run synchronously from a user action, and a blocked popup returns null." },
+      { question: "Does opening a new window remove the original tab?", answer: "No. onOpenInNewWindow only emits a host callback; the host decides how to open the window and whether to keep the tab." },
     ],
   },
   "expanding-arrow-button": {

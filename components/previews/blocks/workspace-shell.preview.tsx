@@ -1,15 +1,14 @@
 "use client";
 
 import { Bot, Boxes, Check, ChevronsUpDown, CircleUserRound, Command, FileText, Folder, LayoutDashboard, LogOut, Menu, MessageSquare, Moon, MoreHorizontal, Play, Plug, Settings2, Sun } from "lucide-react";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { useTheme } from "next-themes";
 import Image from "next/image";
 import { Button } from "@/components/motion/button/base";
 import { AnimatedSidebarTrigger, useAnimatedSidebar } from "@/components/motion/animated-sidebar";
 import { MorphPopover, MorphPopoverContent, MorphPopoverTrigger } from "@/components/motion/popover-morph";
-import { WorkspaceShell, openWorkspaceWindow } from "@/components/workspace/workspace-shell";
+import { WorkspaceShell } from "@/components/workspace/workspace-shell";
 import { WorkspaceSidebar, type WorkspaceSidebarGroup } from "@/components/workspace/workspace-sidebar";
-import { WorkspaceTabBar, type WorkspaceTab } from "@/components/workspace/workspace-tab-bar";
 
 const destinations = [
   { id: "overview", label: "概览", icon: <LayoutDashboard /> },
@@ -32,23 +31,7 @@ const groups: WorkspaceSidebarGroup[] = [
   { id: "manage", title: "管理", items: [{ id: "settings", label: "工作区设置", icon: <Settings2 /> }] },
 ];
 const pages = groups.flatMap((group) => group.items.flatMap((item) => item.children?.length ? item.children : [item]));
-const initial: WorkspaceTab[] = ["overview", "agents", "mcp"].flatMap((id, i) => {
-  const item = pages.find((page) => page.id === id);
-  return item ? [{ id, title: item.label, icon: item.icon, pinned: i === 0 }] : [];
-});
 const defaultNotes = { overview: "整理本周的工作区任务" };
-const storagePrefix = "asharca:beui-workspace:";
-interface Snapshot { version: 1; id: string; title: string; note: string }
-function readSnapshot(key: string): Snapshot | null {
-  if (!/^[a-f\d-]{36}$/.test(key)) return null;
-  try {
-    const raw = sessionStorage.getItem(storagePrefix + key);
-    if (!raw || raw.length > 30000) return null;
-    const value: Partial<Snapshot> = JSON.parse(raw);
-    if (value.version !== 1 || typeof value.id !== "string" || value.id.length > 128 || typeof value.title !== "string" || value.title.length > 128 || typeof value.note !== "string" || value.note.length > 20000) return null;
-    return value as Snapshot;
-  } catch { return null; }
-}
 
 const workspaces = [
   { id: "local", name: "本地工作区", hint: "个人 · 免费", mark: <Command className="size-3.5" /> },
@@ -132,100 +115,40 @@ function WorkspaceSidebarFooterBridge(props: { title: string; logo?: ReactNode; 
 }
 
 /** This demo owns all sample state; reusable components never invent business data. */
-export function WorkspaceDemo({ fullPage = false, detachedKey }: { fullPage?: boolean; detachedKey?: string }) {
+export function WorkspaceDemo({ fullPage = false }: { fullPage?: boolean }) {
   const instance = useId();
-  const sequence = useRef(0);
-  const [tabs, setTabs] = useState<WorkspaceTab[]>(initial);
   const [active, setActive] = useState("overview");
   const [open, setOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [notes, setNotes] = useState<Record<string, string>>(defaultNotes);
   const [saved, setSaved] = useState<Record<string, string>>(defaultNotes);
-  const [loaded, setLoaded] = useState(!detachedKey);
-  const [invalid, setInvalid] = useState(false);
-  const [error, setError] = useState("");
   const { resolvedTheme, setTheme } = useTheme();
   const [themeReady, setThemeReady] = useState(false);
   useEffect(() => setThemeReady(true), []);
-  useEffect(() => {
-    if (!detachedKey) return;
-    const snapshot = readSnapshot(detachedKey);
-    if (snapshot) {
-      setTabs([{ id: snapshot.id, title: snapshot.title, icon: <Boxes /> }]);
-      setActive(snapshot.id); setNotes({ [snapshot.id]: snapshot.note }); setSaved({ [snapshot.id]: snapshot.note });
-    } else setInvalid(true);
-    setLoaded(true);
-  }, [detachedKey]);
-  useEffect(() => {
-    if (!detachedKey || !loaded || invalid) return;
-    const current = tabs.find((item) => item.id === active);
-    if (!current) return;
-    try {
-      sessionStorage.setItem(storagePrefix + detachedKey, JSON.stringify({ version: 1, id: current.id, title: current.title, note: notes[current.id] ?? "" } satisfies Snapshot));
-      document.title = `${current.title} — Asharca Workspace`;
-    } catch { setError("无法保存窗口状态，请在刷新前复制便签。"); }
-  }, [active, detachedKey, invalid, loaded, notes, tabs]);
-  const panelId = (id: string) => `${instance}-panel-${id}`;
-  const tabId = (id: string) => `${instance}-tab-${id}`;
-  const isDirty = (id: string) => (notes[id] ?? "") !== (saved[id] ?? "");
+  const page = pages.find((candidate) => candidate.id === active) ?? pages[0];
+  const noteId = `${instance}-note-${page.id}`;
+  const dirty = (notes[page.id] ?? "") !== (saved[page.id] ?? "");
+  const unsaved = pages.filter((item) => (notes[item.id] ?? "") !== (saved[item.id] ?? "")).length;
   function select(id: string) {
-    const item = pages.find((candidate) => candidate.id === id);
-    if (!item) return;
-    setTabs((current) => current.some((tab) => tab.id === id) ? current : [...current, { id, title: item.label, icon: item.icon }]);
-    setActive(id);
+    if (pages.some((candidate) => candidate.id === id)) setActive(id);
   }
-  function close(id: string) {
-    const target = tabs.find((tab) => tab.id === id);
-    if (!target || target.pinned || target.closable === false || tabs.length === 1) return;
-    if (isDirty(id) && !window.confirm(`“${target.title}”有未保存内容，仍要关闭吗？`)) return;
-    const remaining = tabs.filter((tab) => tab.id !== id);
-    if (active === id) setActive(remaining[Math.min(tabs.indexOf(target), remaining.length - 1)].id);
-    setTabs(remaining);
-  }
-  function reorder(sourceId: string, targetId: string) {
-    setTabs((current) => {
-      const result = [...current]; const a = result.findIndex((tab) => tab.id === sourceId); const b = result.findIndex((tab) => tab.id === targetId);
-      if (a < 0 || b < 0 || Boolean(result[a].pinned) !== Boolean(result[b].pinned)) return current;
-      result.splice(b, 0, result.splice(a, 1)[0]); return result;
-    });
-  }
-  function pin(id: string, pinned: boolean) {
-    setTabs((current) => current.map((tab) => tab.id === id ? { ...tab, pinned } : tab).sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))));
-  }
-  function add() {
-    const id = `note-${++sequence.current}`;
-    setTabs((current) => [...current, { id, title: `新标签 ${sequence.current}`, icon: <FileText /> }]); setActive(id);
-  }
-  function openWindow(id: string) {
-    const tab = tabs.find((item) => item.id === id);
-    if (!tab) return;
-    setError("");
-    try {
-      const key = crypto.randomUUID();
-      const url = new URL("/workspace", window.location.href); url.searchParams.set("window", key);
-      const snapshot: Snapshot = { version: 1, id, title: tab.title, note: notes[id] ?? "" };
-      const popup = openWorkspaceWindow(url, (child) => { child.sessionStorage.clear(); child.sessionStorage.setItem(storagePrefix + key, JSON.stringify(snapshot)); });
-      if (!popup) setError("新窗口被浏览器拦截；原标签和便签已保留。");
-    } catch { setError("无法打开独立窗口；原标签和便签已保留。"); }
-  }
-  if (!loaded) return <p role="status" className="p-6 text-sm">正在读取此窗口的便签…</p>;
-  if (invalid) return <div className="grid h-dvh place-content-center gap-3 p-6"><h1 className="text-lg font-semibold">此窗口的本地状态已不可用</h1><p className="text-sm text-muted-foreground">原工作区未受影响。</p><a href="/workspace" className="underline underline-offset-4">返回工作区</a></div>;
   return <WorkspaceShell className={fullPage ? "h-dvh" : "h-[640px] rounded-2xl"} open={open} onOpenChange={setOpen} openMobile={mobileOpen} onOpenMobileChange={setMobileOpen}
-    sidebar={detachedKey ? undefined : <WorkspaceSidebarFooterBridge title="Asharca Workspace" logo={<Image src="/beui-mark.png" alt="" aria-hidden="true" width={28} height={28} className="size-7 rounded-lg" />} groups={groups} activeId={active} onSelect={select} />}
-    mobileHeader={detachedKey ? undefined : <><AnimatedSidebarTrigger aria-label="打开工作区导航" className="size-8"><Menu className="size-4" /></AnimatedSidebarTrigger><span className="text-xs font-medium">Asharca Workspace</span></>}
-    tabBar={<WorkspaceTabBar tabs={tabs.map((tab) => ({ ...tab, dirty: isDirty(tab.id), tabId: tabId(tab.id), panelId: panelId(tab.id) }))} activeTabId={active} onSelect={setActive} onClose={close} onReorder={reorder} onPinnedChange={pin} onNewTab={add} onOpenInNewWindow={openWindow}
-      actions={<Button variant="ghost" size="icon" aria-label="切换深浅主题" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>{themeReady && resolvedTheme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}</Button>} />}
-    footer={<div className="flex h-8 items-center justify-between gap-2 border-t border-border/50 px-5 text-[11px] text-muted-foreground"><span>基于 beUI · 本地示例</span><span>{tabs.length} 个标签</span></div>}>
-    {error && <p role="alert" className="mx-5 mt-3 rounded-lg bg-destructive/10 p-3 text-xs text-destructive">{error}</p>}
-    {tabs.map((tab) => (
-      // biome-ignore lint/a11y/noNoninteractiveTabindex: ARIA tabpanels need a keyboard entry point for their content.
-      <div key={tab.id} role="tabpanel" id={panelId(tab.id)} aria-labelledby={tabId(tab.id)} hidden={active !== tab.id} inert={active !== tab.id} tabIndex={0} className="min-h-full p-5 outline-none md:p-7">
-      <div className="mb-6 flex items-center justify-between gap-3"><div><p className="mb-1 text-[11px] text-muted-foreground">工作台</p><h1 className="text-xl font-semibold tracking-tight">{tab.title}</h1></div><Button variant="outline" size="sm" onClick={() => setSaved((value) => ({ ...value, [tab.id]: notes[tab.id] ?? "" }))}><Check className="size-3.5" />保存便签</Button></div>
-      <div className="grid gap-3 sm:grid-cols-3">{["项目管理", "Agent 对话", "资源连接"].map((label, i) => <button key={label} type="button" onClick={() => select(["files", "agents", "mcp"][i])} className="group rounded-xl border border-border/70 p-4 text-left transition-colors hover:bg-muted/40"><span className="mb-4 inline-flex size-8 items-center justify-center rounded-lg bg-muted text-muted-foreground">{i === 0 ? <Boxes className="size-4" /> : i === 1 ? <Bot className="size-4" /> : <Plug className="size-4" />}</span><span className="block text-sm font-medium">{label}</span><span className="mt-1 block text-xs text-muted-foreground">在工作区标签中打开</span></button>)}</div>
-      <section className="mt-6 rounded-xl border border-border/70 p-4"><div className="mb-3 flex items-center justify-between"><label htmlFor={`${instance}-note-${tab.id}`} className="text-sm font-medium">工作便签</label><span role="status" className="text-[11px] text-muted-foreground">{isDirty(tab.id) ? "未保存" : "已保存"}</span></div>
-        <textarea id={`${instance}-note-${tab.id}`} aria-label={`${tab.title}便签`} value={notes[tab.id] ?? ""} maxLength={20000} onChange={(event) => setNotes((current) => ({ ...current, [tab.id]: event.target.value }))} placeholder="写下当前任务，切换标签后内容仍会保留。" className="min-h-36 w-full resize-y rounded-lg bg-muted/35 p-3 text-sm leading-6 outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+    sidebar={<WorkspaceSidebarFooterBridge title="Asharca Workspace" logo={<Image src="/beui-mark.png" alt="" aria-hidden="true" width={28} height={28} className="size-7 rounded-lg" />} groups={groups} activeId={page.id} onSelect={select} />}
+    mobileHeader={<><AnimatedSidebarTrigger aria-label="打开工作区导航" className="size-8"><Menu className="size-4" /></AnimatedSidebarTrigger><span className="text-xs font-medium">Asharca Workspace</span></>}
+    footer={<div className="flex h-8 items-center justify-between gap-2 border-t border-border/50 px-5 text-[11px] text-muted-foreground"><span>基于 beUI · 本地示例</span><span>{unsaved ? `${unsaved} 个便签未保存` : "便签已全部保存"}</span></div>}>
+    <div className="min-h-full p-5 md:p-7">
+      <div className="mb-6 flex items-center justify-between gap-3">
+        <div><p className="mb-1 text-[11px] text-muted-foreground">工作台</p><h1 className="text-xl font-semibold tracking-tight">{page.label}</h1></div>
+        <div className="flex items-center gap-1">
+          <Button variant="outline" size="sm" onClick={() => setSaved((value) => ({ ...value, [page.id]: notes[page.id] ?? "" }))}><Check className="size-3.5" />保存便签</Button>
+          <Button variant="ghost" size="icon" aria-label="切换深浅主题" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>{themeReady && resolvedTheme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}</Button>
+        </div>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-3">{["项目管理", "Agent 对话", "资源连接"].map((label, i) => <button key={label} type="button" onClick={() => select(["files", "agents", "mcp"][i])} className="group rounded-xl border border-border/70 p-4 text-left transition-colors hover:bg-muted/40"><span className="mb-4 inline-flex size-8 items-center justify-center rounded-lg bg-muted text-muted-foreground">{i === 0 ? <Boxes className="size-4" /> : i === 1 ? <Bot className="size-4" /> : <Plug className="size-4" />}</span><span className="block text-sm font-medium">{label}</span><span className="mt-1 block text-xs text-muted-foreground">切换到此页面</span></button>)}</div>
+      <section className="mt-6 rounded-xl border border-border/70 p-4"><div className="mb-3 flex items-center justify-between"><label htmlFor={noteId} className="text-sm font-medium">工作便签</label><span role="status" className="text-[11px] text-muted-foreground">{dirty ? "未保存" : "已保存"}</span></div>
+        <textarea id={noteId} aria-label={`${page.label}便签`} value={notes[page.id] ?? ""} maxLength={20000} onChange={(event) => setNotes((current) => ({ ...current, [page.id]: event.target.value }))} placeholder="写下当前任务，切换页面后内容仍会保留。" className="min-h-36 w-full resize-y rounded-lg bg-muted/35 p-3 text-sm leading-6 outline-none focus-visible:ring-2 focus-visible:ring-ring" />
       </section>
-    </div>))}
+    </div>
   </WorkspaceShell>;
 }
 

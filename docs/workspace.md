@@ -38,22 +38,22 @@ bun run dev
 | --- | --- |
 | `components/workspace/workspace-shell.tsx` | 共享底色、内嵌圆角内容面板、标题/底部/移动入口及滚动槽位 |
 | `components/workspace/workspace-sidebar.tsx` | 复用 beUI AnimatedSidebar 的工作区导航组合 |
-| `components/workspace/workspace-tab-bar.tsx` | 与内容面板衔接的浏览器式标签栏 |
-| `components/previews/blocks/workspace-shell.preview.tsx` | 可交互的演示状态、便签和独立窗口 |
+| `components/workspace/workspace-tab-bar.tsx` | 独立的浏览器式标签栏，放在宿主自己的内容面板上方 |
+| `components/previews/blocks/workspace-shell.preview.tsx` | 可交互的演示状态与便签 |
 | `components/previews/blocks/workspace-tab-bar.preview.tsx` | 单独标签栏示例 |
 | `app/workspace/page.tsx` | 独立工作区路由 |
 
-Shell 直接使用 beUI `AnimatedSidebarProvider`；侧栏使用其菜单、折叠和移动抽屉；标签操作使用 beUI `Button`、`ContextMenu`、`MorphPopover`。没有继续复制另一份 beUI 引擎，也没有把所有旧组件改名后塞入依赖目录。
+Shell 直接使用 beUI `AnimatedSidebarProvider`；侧栏使用其菜单、折叠和移动抽屉；标签栏操作使用 beUI `Button`、`MorphPopover`。没有继续复制另一份 beUI 引擎，也没有把所有旧组件改名后塞入依赖目录。
 
 ## 布局与行为
 
-Shell 默认共享 muted 底色和 12px 内容圆角。标签与正文使用相同的左右对齐线；首个标签激活时，对应的正文左上角取消圆角，使标签与面板连成一个面。侧栏展开 224px、收起 64px，可通过 provider 样式覆盖 `--sidebar-width` / `--sidebar-width-icon`。`--workspace-gap`、`--workspace-radius`、`--workspace-shell-background`、`--workspace-surface` 控制工作区外观。
+Shell 默认共享 muted 底色和 12px 内容圆角，不再提供标签栏槽位。侧栏展开 224px、收起 64px，可通过 provider 样式覆盖 `--sidebar-width` / `--sidebar-width-icon`。`--workspace-gap`、`--workspace-radius`、`--workspace-shell-background`、`--workspace-surface` 控制工作区外观。
 
 `WorkspaceSidebar` 的 `logo` 与下方菜单图标共用水平中心线。桌面收起时头部行高 36px，仅显示 logo；hover 时 logo 向下退出、展开图标从右向左滑入，移开后反向恢复。键盘聚焦同样显示展开图标；未提供 logo 时始终保留按钮图标。展开后行高 64px，按钮随侧栏右边缘移动，标题在按钮左侧逐步揭示，不再对每帧测得的宽度追加弹簧。触屏不触发装饰性 hover，减少动态效果偏好下直接切换。
 
 头部 logo、标题与按钮保持垂直居中，logo 的水平位置不随展开/折叠改变；进入折叠态时清除上一状态的 hover，避免误触发下滑。折叠态 hover 时 logo 向下移动 20px，位移沿用 SPRING_LAYOUT；logo 与按钮图标的透明度独立使用 140ms EASE_OUT 渐变，不继承弹簧速度，避免快速移入移出时短暂反向变亮。头部不裁切 logo，因此不会出现下滑被截断的硬边。菜单不显示分组小标题，`groups[].title` 仅作为分组的辅助技术名称；组间留白、组内保持 4px 间距，底部账户区用细线分隔。底部工作区与账户按钮始终保持 36px 行高、相同左内边距和左对齐，不在侧栏收窄途中切换为居中布局。演示中的工作区切换与账户弹窗复用 `MorphPopover`，使用不透明的 background 底色、细边框和贴合轮廓的外阴影，与 muted 侧栏区分；点击打开，选择后关闭，支持 Escape 和点击外部关闭。
 
-`groups[].items[]` 可添加 `children`，仅支持两级目录；子项支持 `id`、`label`、`icon`、`badge`、`href`、`disabled`。非空目录的父项只展开/收起，不触发 `onSelect` 或跳转 `href`；空目录仍按普通导航项处理。多个目录可同时展开，初始活动子项及后续由标签切换激活的子项会展开所属目录；同一活动项下仍可手动收起。子项选中使用内容面底色，父项仅标记活动分支；收起侧栏后高亮父图标，点击它会展开侧栏并显示子项。移动端展开父项不关闭抽屉，选择子项后关闭；收起动画期间子项立即退出键盘和辅助技术交互。父项禁用时子项同样不可用。
+`groups[].items[]` 可添加 `children`，仅支持两级目录；子项支持 `id`、`label`、`icon`、`badge`、`href`、`disabled`。非空目录的父项只展开/收起，不触发 `onSelect` 或跳转 `href`；空目录仍按普通导航项处理。多个目录可同时展开，初始活动子项及后续由宿主切换激活的子项会展开所属目录；同一活动项下仍可手动收起。子项选中使用内容面底色，父项仅标记活动分支；收起侧栏后高亮父图标，点击它会展开侧栏并显示子项。移动端展开父项不关闭抽屉，选择子项后关闭；收起动画期间子项立即退出键盘和辅助技术交互。父项禁用时子项同样不可用。
 
 ```tsx
 <WorkspaceSidebar activeId={active} onSelect={select} groups={[{
@@ -67,21 +67,15 @@ Shell 默认共享 muted 底色和 12px 内容圆角。标签与正文使用相�
 }]} />
 ```
 
-`select` 应在一级叶子项和二级子项中查找对应页面，再创建/激活标签；演示已包含 Agents、MCP 服务和项目文件的两级目录。
+`select` 应在一级叶子项和二级子项中查找对应页面，再切换内容；演示已包含 Agents、MCP 服务和项目文件的两级目录。
 
-`WorkspaceShell` 必须有明确的外部高度；全屏示例使用 `h-dvh`。`scroll="content"` 让内容独立滚动，`scroll="none"` 把滚动交给编辑器或聊天组件。标签激活状态、排序、数据和保存逻辑都由宿主控制。
+`WorkspaceShell` 必须有明确的外部高度；全屏示例使用 `h-dvh`。`scroll="content"` 让内容独立滚动，`scroll="none"` 把滚动交给编辑器或聊天组件。当前页面、数据和保存逻辑都由宿主控制。
 
-`WorkspaceTabBar` 支持固定/取消固定、关闭、新建、拖动重排、中键关闭、可选双击关闭、方向键/Home/End/Delete，以及 Alt+方向键排序。重排不跨越固定分组，固定或不可关闭标签、最后一个标签不触发关闭回调。减少动态效果偏好下关闭跨标签的选中面移动。标签按钮与关闭/更多按钮是兄弟节点，不嵌套交互控件。
+`WorkspaceTabBar` 是独立组件，支持固定/取消固定、关闭、新建、拖动重排、中键关闭、可选双击关闭、方向键/Home/End/Delete，以及 Alt+方向键排序。重排不跨越固定分组，固定或不可关闭标签、最后一个标签不触发关闭回调。减少动态效果偏好下关闭跨标签的选中面移动。标签按钮与关闭/更多按钮是兄弟节点，不嵌套交互控件。把它放在内容面板上方；首个标签激活时标签条带 `data-leading-active="true"`，宿主可据此取消面板左上角圆角。`onOpenInNewWindow` 只发出宿主回调，窗口如何打开由宿主决定。
 
-演示页把各面板保留在 DOM 中并使用 `hidden` / `inert` 切换；切换标签或折叠侧栏不丢失便签。未保存确认只是示例宿主行为，不在通用组件中弹出业务确认。
+演示页的便签保存在宿主状态中；切换侧栏页面或折叠侧栏不丢失便签。
 
-## 独立窗口
-
-`onOpenInNewWindow` 只发出宿主回调；`openWorkspaceWindow` 辅助函数仅允许同源 HTTP(S) 地址，需在用户点击的同步回调中调用。被拦截时返回 `null`，不要移除原标签。
-
-演示会清理子窗口自动继承的 sessionStorage，再写入当前标签的最小 `{id,title,note,version}` 快照；打开后清除 opener，刷新仍可恢复该快照。主窗口原标签保留。浏览器最终可能选择新标签页而不是独立窗口。不得直接复制认证凭据、整个应用 store 或敏感后台状态。
-
-示例没有真实 MCP、模型调用、文件服务或用户管理，入口只用于展示 Shell、Tab Bar 与 beUI 的组合方式。
+示例没有真实 MCP、模型调用、文件服务或用户管理，入口只用于展示 Shell、Sidebar 与 beUI 的组合方式。
 
 ## Skill 与无需部署的源码安装
 
