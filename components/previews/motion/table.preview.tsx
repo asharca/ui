@@ -87,10 +87,9 @@ export function TablePreview() {
         key: "name",
         header: "Name",
         sortable: true,
-        width: "1.4fr",
         cell: (row) => <span className="font-medium">{row.name}</span>,
       },
-      { key: "email", header: "Email", width: "1.8fr" },
+      { key: "email", header: "Email" },
       { key: "role", header: "Role", sortable: true, width: "120px" },
       {
         key: "status",

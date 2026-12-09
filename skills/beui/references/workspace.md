@@ -47,8 +47,8 @@ compatible dependencies and adapt the targets to the consumer's actual aliases.
 
 `WorkspaceShell` exports from `components/workspace/workspace-shell.tsx` and
 extends beUI `AnimatedSidebarProviderProps` (`open`, `defaultOpen`, `onOpenChange`
-and mobile state). Its slots are `sidebar`, `tabBar`, `mobileHeader`, `header`,
-`footer`, `scroll` and `contentProps`. Set a height on the container.
+and mobile state). Its slots are `sidebar`, `mobileHeader`, `header`, `footer`,
+`scroll` and `contentProps`. Set a height on the container.
 `scroll="content"` scrolls the content pane; `scroll="none"` lets a child editor
 or chat own its scrolling.
 
@@ -78,19 +78,20 @@ guide; its parent has a quieter branch highlight. In the icon rail, the active
 parent is highlighted and clicking a parent expands the sidebar and its children.
 On mobile, toggling parents keeps the sheet open; selecting a child closes it.
 Closed or disabled branches are inert, including during exit. Hosts must resolve
-child IDs as well as top-level leaves when opening tabs.
+child IDs as well as top-level leaves when switching views.
 
 `WorkspaceTabBar` accepts `tabs`, `activeTabId`, `onSelect` and optional callbacks
 `onClose`, `onReorder(sourceId, targetId)`, `onPinnedChange(id, pinned)`,
 `onOpenInNewWindow` and `onNewTab`. `WorkspaceTab` supports `id`, `title`, `icon`,
 `pinned`, `dirty`, `closable`, `detachable`, `tabId` and `panelId`.
 Pinning, ordering, draft persistence and dirty-close confirmation are owned by
-the host application.
+the host application. The tab bar is standalone: place it above your own
+content surface; the strip sets `data-leading-active` when the first tab is
+selected so the surface can drop its top-left radius.
 
 ## Minimal composition
 
-Adapt these imports to the consumer's actual aliases. Keep inactive panels
-mounted to preserve their child state.
+Adapt these imports to the consumer's actual aliases.
 
 ```tsx
 "use client";
@@ -98,26 +99,23 @@ mounted to preserve their child state.
 import { useState } from "react";
 import { WorkspaceShell } from "@/components/workspace/workspace-shell";
 import { WorkspaceSidebar } from "@/components/workspace/workspace-sidebar";
-import { WorkspaceTabBar, type WorkspaceTab } from "@/components/workspace/workspace-tab-bar";
 
-const tabs: WorkspaceTab[] = [
-  { id: "overview", title: "Overview", pinned: true, tabId: "tab-overview", panelId: "panel-overview" },
-  { id: "notes", title: "Notes", tabId: "tab-notes", panelId: "panel-notes" },
+const pages = [
+  { id: "overview", label: "Overview" },
+  { id: "notes", label: "Notes" },
 ];
 
 export default function Workspace() {
   const [active, setActive] = useState("overview");
+  const [notes, setNotes] = useState<Record<string, string>>({});
   return (
     <WorkspaceShell className="h-dvh" defaultOpen
       sidebar={<WorkspaceSidebar title="Workspace" activeId={active} onSelect={setActive}
-        groups={[{ id: "main", items: tabs.map(({ id, title }) => ({ id, label: title })) }]} />}
-      tabBar={<WorkspaceTabBar tabs={tabs} activeTabId={active} onSelect={setActive} />}>
-      {tabs.map((tab) => (
-        <div key={tab.id} id={tab.panelId} role="tabpanel" aria-labelledby={tab.tabId}
-          hidden={active !== tab.id} inert={active !== tab.id} className="p-4">
-          <textarea aria-label={`${tab.title} note`} defaultValue="" />
-        </div>
-      ))}
+        groups={[{ id: "main", items: pages }]} />}>
+      <div className="p-4">
+        <textarea aria-label={`${active} note`} value={notes[active] ?? ""}
+          onChange={(event) => setNotes((current) => ({ ...current, [active]: event.target.value }))} />
+      </div>
     </WorkspaceShell>
   );
 }
@@ -126,12 +124,8 @@ export default function Workspace() {
 For mobile, supply `mobileHeader` with beUI `AnimatedSidebarTrigger` inside the
 same provider. The complete example is in
 `components/previews/blocks/workspace-shell.preview.tsx`; additional details are
-in `docs/workspace.md`. Generate unique tab/panel IDs for multiple workspaces.
-Official beUI components can be used in any of the content or action slots.
-
-`openWorkspaceWindow` accepts same-origin HTTP(S) URLs and runs during user
-activation. A blocked popup returns null; preserve the original tab and draft.
-Transfer only the intended panel state, rather than credentials or the whole store.
+in `docs/workspace.md`. Official beUI components can be used in any of the
+content or header slots.
 
 ## Manual installation and updates
 

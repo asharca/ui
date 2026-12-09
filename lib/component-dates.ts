@@ -87,7 +87,7 @@ const COMPONENT_DATES = {
   "motion/scroll-animation": { publishedAt: "2026-06-24", updatedAt: "2026-11-04" },
   "motion/range-slider": { publishedAt: "2026-06-24", updatedAt: "2026-11-06" },
   "motion/wheel-picker": { publishedAt: "2026-07-09", updatedAt: "2026-10-15" },
-  "motion/table": { publishedAt: "2026-07-01", updatedAt: "2026-11-06" },
+  "motion/table": { publishedAt: "2026-07-01", updatedAt: "2026-12-09" },
   "motion/shader-background": { publishedAt: "2026-07-02", updatedAt: "2026-11-04" },
   "motion/cylinder-carousel": { publishedAt: "2026-07-04", updatedAt: "2026-11-06" },
   "motion/loader": { publishedAt: "2026-07-04", updatedAt: "2026-11-04" },
@@ -190,8 +190,8 @@ const COMPONENT_DATES = {
   "blocks/bloom-menu": { publishedAt: "2026-06-26", updatedAt: "2026-11-04" },
   "blocks/feedback-widget": { publishedAt: "2026-06-29", updatedAt: "2026-11-06" },
   "blocks/not-found": { publishedAt: "2026-06-21", updatedAt: "2026-09-22" },
-  "blocks/workspace-shell": { publishedAt: "2026-09-24", updatedAt: "2026-11-06" },
-  "blocks/workspace-tab-bar": { publishedAt: "2026-09-24", updatedAt: "2026-11-06" },
+  "blocks/workspace-shell": { publishedAt: "2026-09-24", updatedAt: "2026-12-09" },
+  "blocks/workspace-tab-bar": { publishedAt: "2026-09-24", updatedAt: "2026-12-09" },
 } as const;
 
 export type ComponentDates = {

@@ -7,6 +7,22 @@ import type { ChangelogEntry } from "@/lib/changelog/types";
  */
 export const changelogEntries: ChangelogEntry[] = [
   {
+    date: "2026-12-07",
+    title: "Workspace Shell without a built-in tab bar, and Table layout fixes",
+    items: [
+      {
+        type: "improved",
+        text: "Workspace Shell drops its tab bar slot and the openWorkspaceWindow helper; its demo switches views from the sidebar. Workspace Tab Bar is now a standalone component placed above any content surface.",
+        component: "workspace-shell",
+      },
+      {
+        type: "fixed",
+        text: "Table no longer leaves a blank column on the right while a width-less column can take the remaining space, and the sticky header's band continues under a classic vertical scrollbar instead of ending in a notch.",
+        component: "table",
+      },
+    ],
+  },
+  {
     date: "2026-11-02",
     title: "Independent web catalog, application templates and public upstream updates",
     summary: "Public beUI updates and independently implemented web components, business pages and application workflows join the Asharca workspace without licensed source or brand assets.",

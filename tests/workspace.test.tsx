@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, mock, test } from "bun:test";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { WorkspaceShell, openWorkspaceWindow } from "@/components/workspace/workspace-shell";
+import { WorkspaceShell } from "@/components/workspace/workspace-shell";
 import { WorkspaceTabBar, type WorkspaceTab } from "@/components/workspace/workspace-tab-bar";
 import { WorkspaceSidebar } from "@/components/workspace/workspace-sidebar";
 import { buildShadcnItem } from "@/lib/registry-server";
@@ -120,16 +120,5 @@ describe("beUI workspace", () => {
     expect(files.some((path) => path.endsWith("components/motion/popover-morph.tsx"))).toBe(true);
     expect(files.some((path) => path.endsWith("components/workspace/workspace-tab-bar.tsx"))).toBe(true);
     expect(files.some((path) => path.includes("agent-internal"))).toBe(false);
-  });
-});
-
-describe("workspace window boundary", () => {
-  test("rejects cross-origin URLs before opening anything", () => {
-    const previous = window.open; const open = mock(() => null); window.open = open;
-    try {
-      expect(() => openWorkspaceWindow("https://external.invalid/workspace")).toThrow();
-      expect(() => openWorkspaceWindow("javascript:alert(1)")).toThrow();
-      expect(open).not.toHaveBeenCalled();
-    } finally { window.open = previous; }
   });
 });

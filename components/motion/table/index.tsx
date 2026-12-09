@@ -182,6 +182,12 @@ export function Table<T>({
   const sized =
     orderedColumns.length > 0 &&
     orderedColumns.every((c) => widths[c.key] != null);
+  // In a fixed layout every width-less column splits the leftover equally, the
+  // filler included. While a column is meant to share the remainder, collapse
+  // the filler so it cannot claim a share as a blank strip on the right.
+  const fillerCollapsed = orderedColumns.some(
+    (c) => widths[c.key] == null && (!c.width || c.width === "auto"),
+  );
 
   const rootFontSize = useRootFontSize();
   // In a container narrower than the columns, `table-layout: fixed` shrinks
@@ -279,7 +285,17 @@ export function Table<T>({
         ref={scrollRef}
         onScroll={handleScroll}
         className="overflow-auto"
-        style={{ height }}
+        style={{
+          height,
+          // A classic scrollbar's gutter sits beside the sticky header, not
+          // under it; paint the header band and its rule across the gutter so
+          // the bar does not read as a blank notch at the header's end.
+          backgroundImage:
+            "linear-gradient(var(--border), var(--border)), linear-gradient(var(--muted), var(--muted))",
+          backgroundPosition: `0 ${rowHeight - 1}px, 0 0`,
+          backgroundSize: `100% 1px, 100% ${rowHeight}px`,
+          backgroundRepeat: "no-repeat",
+        }}
       >
         <table
           className={cn("border-collapse", sized ? "w-max" : undefined)}
@@ -297,8 +313,8 @@ export function Table<T>({
                 <col key={column.key} style={width ? { width } : undefined} />
               );
             })}
-            {/* Empty filler owns the leftover space — no gap, content unpinned. */}
-            <col />
+            {/* Empty filler owns the leftover space only once no column shares it. */}
+            <col style={fillerCollapsed ? { width: 0 } : undefined} />
           </colgroup>
 
           <TableHeader

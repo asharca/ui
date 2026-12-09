@@ -1942,15 +1942,15 @@ export const registry: CategoryEntry[] = withWebCatalog([
       {
         slug: "workspace-shell",
         name: "Workspace Shell",
-        description: "An inset workspace on beUI: shared chrome, a collapsible sidebar and browser-like tabs joined to the content surface.",
+        description: "An inset workspace on beUI: shared chrome, a collapsible sidebar and a content surface with header and footer slots.",
         file: "components/workspace/workspace-shell.tsx",
-        extraFiles: ["components/workspace/workspace-tab-bar.tsx", "components/workspace/workspace-sidebar.tsx"],
+        extraFiles: ["components/workspace/workspace-sidebar.tsx"],
         badge: "new", launchedAt: "2026-09-24",
       },
       {
         slug: "workspace-tab-bar",
         name: "Workspace Tab Bar",
-        description: "Surface-connected tabs with pinning, closing, drag and keyboard reordering, and host-owned window actions.",
+        description: "Browser-like tabs with pinning, closing, drag and keyboard reordering, and host-owned window actions; place it above any content surface.",
         file: "components/workspace/workspace-tab-bar.tsx",
         badge: "new", launchedAt: "2026-09-24",
       },

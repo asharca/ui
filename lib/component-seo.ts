@@ -25,8 +25,8 @@ export const componentSeo: Record<string, ComponentSeo> = {
     description: "Searchable React selector with single or multiple choices, list and grid layouts, grouped options and detail previews. Free source with keyboard navigation.",
   },
   "workspace-shell": {
-    title: "React Workspace Shell with Sidebar and Browser Style Tabs",
-    description: "Inset React workspace shell with a collapsible sidebar, connected tabs, content scroll slots and mobile navigation. Open-source Asharca workspace components.",
+    title: "React Workspace Shell with Collapsible Sidebar",
+    description: "Inset React workspace shell with a collapsible sidebar, header and footer slots, content scrolling and mobile navigation. Open-source Asharca workspace components.",
   },
   "workspace-tab-bar": {
     title: "React Workspace Tab Bar with Pinning and Reordering",

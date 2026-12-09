@@ -17,10 +17,9 @@
         "category": "blocks",
         "files": [
           "components/workspace/workspace-shell.tsx",
-          "components/workspace/workspace-sidebar.tsx",
-          "components/workspace/workspace-tab-bar.tsx"
+          "components/workspace/workspace-sidebar.tsx"
         ],
-        "exports": ["WorkspaceShell", "openWorkspaceWindow", "WorkspaceSidebar", "WorkspaceTabBar"]
+        "exports": ["WorkspaceShell", "WorkspaceSidebar"]
       },
       {
         "slug": "workspace-tab-bar",
