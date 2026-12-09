@@ -67,7 +67,7 @@ function WorkspaceNavigationItem({ item, activeId, onSelect, compact }: {
           <AnimatedSidebarMenuSubButton href={child.href} icon={child.icon}
             disabled={item.disabled || child.disabled} isActive={activeId === child.id}
             onSelect={() => onSelect?.(child.id)}
-            className={cn("min-h-9 [&_svg]:size-3.5", activeId === child.id && "bg-[var(--workspace-surface,var(--background))] font-medium hover:bg-[var(--workspace-surface,var(--background))]")}
+            className={cn("min-h-9 [&_svg]:size-3.5", !child.icon && "[&>span[aria-hidden=true]:first-child]:hidden", activeId === child.id && "bg-[var(--workspace-surface,var(--background))] font-medium hover:bg-[var(--workspace-surface,var(--background))]")}
           >
             <span className="flex min-w-0 items-center gap-2"><span className="truncate">{child.label}</span>{child.badge != null && <span className="ml-auto shrink-0 rounded bg-muted px-1 text-[10px] text-muted-foreground">{child.badge}</span>}</span>
           </AnimatedSidebarMenuSubButton>
