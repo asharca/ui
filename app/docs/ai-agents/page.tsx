@@ -53,12 +53,12 @@ npx skills add /absolute/path/asharca-ui-source/skills/beui --skill beui`;
 const LOCAL_COMPONENT_SNIPPET = `# In the selected asharca/ui source checkout
 git rev-parse HEAD
 bun install --frozen-lockfile
-bun scripts/export-component.ts workspace-shell --out /absolute/new-directory/workspace-shell.json
+bun scripts/export-component.ts workspace-sidebar --out /absolute/new-directory/workspace-sidebar.json
 
 # In the configured consuming project
-npx shadcn@latest add /absolute/new-directory/workspace-shell.json --dry-run
-npx shadcn@latest add /absolute/new-directory/workspace-shell.json --diff
-npx shadcn@latest add /absolute/new-directory/workspace-shell.json`;
+npx shadcn@latest add /absolute/new-directory/workspace-sidebar.json --dry-run
+npx shadcn@latest add /absolute/new-directory/workspace-sidebar.json --diff
+npx shadcn@latest add /absolute/new-directory/workspace-sidebar.json`;
 const FETCH_SNIPPET = `// Optional official beUI component discovery
 const idx = await fetch('https://beui.dev/r').then((r) => r.json());
 const entry = await fetch(\`https://beui.dev/r/\${slug}\`).then((r) => r.json());
@@ -97,7 +97,7 @@ export default function AIAgentsPage() {
     </header>
 
     <h2 id="agent-skill" className={heading}>Agent skill</h2>
-    <p className="mt-2 text-muted-foreground">This skill supplements the normal beUI instructions with WorkspaceShell, WorkspaceSidebar and WorkspaceTabBar APIs and examples. Choose the components that fit your interface; official beUI components remain available throughout the application.</p>
+    <p className="mt-2 text-muted-foreground">This skill supplements the normal beUI instructions with WorkspaceSidebarShell, WorkspaceSidebar and WorkspaceTabBar APIs and examples. Choose the components that fit your interface; official beUI components remain available throughout the application.</p>
     <p className="mt-4 text-sm text-muted-foreground">After the changes are merged into the default branch:</p>
     <div className="mt-4"><CodeBlock code={GITHUB_SKILL_INSTALL} lang="bash" filename="terminal" /></div>
     <p className="mt-4 text-sm text-muted-foreground">Before merging, install from the selected local branch. A skill installation supplies documentation, not the complete component repository:</p>

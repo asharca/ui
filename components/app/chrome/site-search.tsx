@@ -34,7 +34,7 @@ const PAGES = [
   { slug: "illustrations", name: "Animated Illustrations", href: "/illustrations" },
   { slug: "templates", name: "Templates", href: "/templates" },
   { slug: "studio", name: "Background Studio", href: "/studio" },
-  { slug: "workspace", name: "Workspace Shell Demo", href: "/workspace" },
+  { slug: "workspace", name: "Workspace Sidebar Demo", href: "/workspace" },
   { slug: "installation", name: "Installation", href: "/docs/installation" },
   { slug: "theme", name: "Theme setup", href: "/docs/theme" },
   { slug: "ai-agents", name: "AI Agents", href: "/docs/ai-agents" },

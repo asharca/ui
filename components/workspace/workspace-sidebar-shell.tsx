@@ -7,7 +7,7 @@ import {
 } from "@/components/motion/animated-sidebar";
 import { cn } from "@/lib/utils";
 
-export interface WorkspaceShellProps extends AnimatedSidebarProviderProps {
+export interface WorkspaceSidebarShellProps extends AnimatedSidebarProviderProps {
   sidebar?: ReactNode;
   mobileHeader?: ReactNode;
   header?: ReactNode;
@@ -20,21 +20,21 @@ export interface WorkspaceShellProps extends AnimatedSidebarProviderProps {
 const hasSlot = (node: ReactNode) => node != null && typeof node !== "boolean";
 
 /** The beUI sidebar provider owns navigation state; the host owns page data.
- * Set a height on the shell. data-workspace-shell identifies this composition
+ * Set a height on the shell. data-workspace-sidebar-shell identifies this composition
  * without replacing beUI's own data-slot="sidebar-wrapper" or introducing a
  * second layout wrapper.
  */
-export function WorkspaceShell({
+export function WorkspaceSidebarShell({
   sidebar, mobileHeader, header, footer, children, className, style,
   scroll = "content", contentProps, ...props
-}: WorkspaceShellProps) {
+}: WorkspaceSidebarShellProps) {
   const sidebarInset = hasSlot(sidebar) && "md:ml-[var(--workspace-gap,0px)]";
   return (
     <AnimatedSidebarProvider
       {...props}
-      data-workspace-shell=""
+      data-workspace-sidebar-shell=""
       style={{ "--sidebar-width": "14rem", "--sidebar-width-icon": "4rem", ...style }}
-      className={cn("h-full min-h-0 w-full overflow-hidden bg-[var(--workspace-shell-background,var(--muted))] text-foreground", className)}
+      className={cn("h-full min-h-0 w-full overflow-hidden bg-[var(--workspace-sidebar-shell-background,var(--muted))] text-foreground", className)}
     >
       {sidebar}
       <div data-slot="workspace-body" className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">

@@ -22,7 +22,7 @@ that snapshot consistently; keep local work when updating an existing checkout.
 Export a self-contained local registry item; no server, build or MCP is needed:
 
 ```bash
-bun scripts/export-component.ts workspace-shell --out /absolute/new-directory/workspace-shell.json
+bun scripts/export-component.ts workspace-sidebar --out /absolute/new-directory/workspace-sidebar.json
 # Standalone tab bar:
 bun scripts/export-component.ts workspace-tab-bar --out /absolute/new-directory/workspace-tab-bar.json
 ```
@@ -34,9 +34,9 @@ or Bun/npm packages may require network access.
 In the consumer, read `components.json` and review the proposed installation:
 
 ```bash
-npx shadcn@latest add /absolute/new-directory/workspace-shell.json --dry-run
-npx shadcn@latest add /absolute/new-directory/workspace-shell.json --diff
-npx shadcn@latest add /absolute/new-directory/workspace-shell.json
+npx shadcn@latest add /absolute/new-directory/workspace-sidebar.json --dry-run
+npx shadcn@latest add /absolute/new-directory/workspace-sidebar.json --diff
+npx shadcn@latest add /absolute/new-directory/workspace-sidebar.json
 ```
 
 The command runs in the consumer, not asharca/ui. The input is the exported JSON.
@@ -45,7 +45,7 @@ compatible dependencies and adapt the targets to the consumer's actual aliases.
 
 ## Component APIs
 
-`WorkspaceShell` exports from `components/workspace/workspace-shell.tsx` and
+`WorkspaceSidebarShell` exports from `components/workspace/workspace-sidebar-shell.tsx` and
 extends beUI `AnimatedSidebarProviderProps` (`open`, `defaultOpen`, `onOpenChange`
 and mobile state). Its slots are `sidebar`, `mobileHeader`, `header`, `footer`,
 `scroll` and `contentProps`. Set a height on the container.
@@ -54,7 +54,7 @@ or chat own its scrolling.
 
 `WorkspaceSidebar` accepts `groups`, `activeId`, `onSelect`, `title`, `logo`,
 `footer` and `className`. It consumes the shell's provider and is included in
-the `workspace-shell` install entry. The collapsed 36px header aligns its logo
+the `workspace-sidebar` install entry. The collapsed 36px header aligns its logo
 with menu icons; hover or keyboard focus reveals the toggle. Expanding grows
 the header to 64px and reveals the title behind the moving toggle. Header
 content remains vertically centered while the logo keeps its horizontal anchor.
@@ -97,7 +97,7 @@ Adapt these imports to the consumer's actual aliases.
 "use client";
 
 import { useState } from "react";
-import { WorkspaceShell } from "@/components/workspace/workspace-shell";
+import { WorkspaceSidebarShell } from "@/components/workspace/workspace-sidebar-shell";
 import { WorkspaceSidebar } from "@/components/workspace/workspace-sidebar";
 
 const pages = [
@@ -109,21 +109,21 @@ export default function Workspace() {
   const [active, setActive] = useState("overview");
   const [notes, setNotes] = useState<Record<string, string>>({});
   return (
-    <WorkspaceShell className="h-dvh" defaultOpen
+    <WorkspaceSidebarShell className="h-dvh" defaultOpen
       sidebar={<WorkspaceSidebar title="Workspace" activeId={active} onSelect={setActive}
         groups={[{ id: "main", items: pages }]} />}>
       <div className="p-4">
         <textarea aria-label={`${active} note`} value={notes[active] ?? ""}
           onChange={(event) => setNotes((current) => ({ ...current, [active]: event.target.value }))} />
       </div>
-    </WorkspaceShell>
+    </WorkspaceSidebarShell>
   );
 }
 ```
 
 For mobile, supply `mobileHeader` with beUI `AnimatedSidebarTrigger` inside the
 same provider. The complete example is in
-`components/previews/blocks/workspace-shell.preview.tsx`; additional details are
+`components/previews/blocks/workspace-sidebar.preview.tsx`; additional details are
 in `docs/workspace.md`. Official beUI components can be used in any of the
 content or header slots.
 

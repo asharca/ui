@@ -43,9 +43,6 @@ function Canvas({ props, rail = false }: { props: WorkspaceNavigationProps; rail
   const active = props.groups.flatMap(group => group.items.flatMap(item => [item,...(item.children ?? [])])).find(item => item.id === props.activeId);
   return <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-auto"><header className={cn("flex h-16 shrink-0 items-center gap-3 px-4",!rail && "border-b border-border")}><AnimatedSidebarTrigger aria-label="Toggle workspace navigation" className="h-8 w-10"><PanelLeft className="size-4"/></AnimatedSidebarTrigger>{!rail && <span aria-hidden className="h-5 w-px bg-border"/>}<span className="truncate text-sm font-medium">{active?.label ?? "Workspace"}</span></header><div className={cn("flex min-h-0 flex-1 flex-col p-7",rail && "p-6 sm:px-12 sm:py-10")}>{props.children}</div></main>;
 }
-export function WorkspaceSidebarLayout(props: WorkspaceNavigationProps) {
-  return <div className="w-full p-2 sm:p-3"><AnimatedSidebarProvider open={props.open} defaultOpen={props.defaultOpen ?? true} onOpenChange={props.onOpenChange} style={{ "--sidebar-width": "16rem" }} className={cn("h-[720px] min-h-0 overflow-hidden rounded-2xl border border-border bg-background text-foreground",props.className)}><NavigationPanel props={props}/><Canvas props={props}/></AnimatedSidebarProvider></div>;
-}
 export function OffCanvasSidebarLayout(props: WorkspaceNavigationProps) {
   return <div className="w-full p-2 sm:p-3"><AnimatedSidebarProvider open={props.open} defaultOpen={props.defaultOpen ?? true} onOpenChange={props.onOpenChange} style={{ "--sidebar-width": "16rem" }} className={cn("h-[720px] min-h-0 overflow-hidden rounded-2xl border border-border bg-background text-foreground",props.className)}><NavigationPanel props={props} flat/><Canvas props={props}/></AnimatedSidebarProvider></div>;
 }

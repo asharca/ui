@@ -648,7 +648,7 @@ Web 插画目录本身不重复计为一个组件。十一项模板中，Weave�
 - 状态：已实现；代码/DOM 验收范围与未验收边界见顶部交付记录。
 - 独立验收项：1. Rail sidebar；2. Workspace sidebar；3. Off-canvas sidebar。
 - 家族专属验收：Rail、Workspace、Off-canvas 分别验收；折叠、嵌套菜单、路由选中与移动端焦点管理可接宿主。
-- 复用候选：[`animated-sidebar`](../components/motion/animated-sidebar.tsx)、[`ai-sidebar`](../components/agents/ai-sidebar.tsx)、[`workspace-shell`](../components/workspace/workspace-shell.tsx)。
+- 复用候选：[`animated-sidebar`](../components/motion/animated-sidebar.tsx)、[`ai-sidebar`](../components/agents/ai-sidebar.tsx)、[`workspace-sidebar`](../components/workspace/workspace-sidebar-shell.tsx)。
 
 #### Data Tables · `data-tables`
 
@@ -819,7 +819,7 @@ Web 插画目录本身不重复计为一个组件。十一项模板中，Weave�
 - 状态：已实现；代码/DOM 验收范围与未验收边界见顶部交付记录。
 - 独立验收项：1. Finance；2. Support；3. Team capacity；4. Goals。
 - 家族专属验收：Finance、Support、Team capacity、Goals 使用各自的数据结构与布局；图表、期间切换与钻取响应数据，不能是同一套卡片换标题。
-- 复用候选：[`workspace-shell`](../components/workspace/workspace-shell.tsx)、[`line-chart`](../components/charts/line-chart.tsx)、[`bar-chart`](../components/charts/bar-chart.tsx)、[`table`](../components/motion/table/index.tsx)。
+- 复用候选：[`workspace-sidebar`](../components/workspace/workspace-sidebar-shell.tsx)、[`line-chart`](../components/charts/line-chart.tsx)、[`bar-chart`](../components/charts/bar-chart.tsx)、[`table`](../components/motion/table/index.tsx)。
 
 #### Crypto Agent · `crypto-agent`
 
@@ -967,7 +967,7 @@ Web 插画目录本身不重复计为一个组件。十一项模板中，Weave�
 - 独立验收项：1. Weave Workflow Builder。
 - 家族专属验收：完整浏览器本地工作流应用：画布、步骤检查器、撤销重做/布局、测试运行、代理配置与多会话聊天、知识库/分块、连接、运行 trace 和设置；本地演示与真实服务边界清楚。
 - 完整模板公开功能分区：Workflow canvas；Agent builder and chat；Knowledge bases；Runs and traces；Complete app shell；Standalone source。
-- 复用候选：[`workspace-shell`](../components/workspace/workspace-shell.tsx)、[`chat-app`](../components/agents/chat-app.tsx)、[`file-tree`](../components/motion/file-tree.tsx)、[`tool-result`](../components/agents/tool-result.tsx)。
+- 复用候选：[`workspace-sidebar`](../components/workspace/workspace-sidebar-shell.tsx)、[`chat-app`](../components/agents/chat-app.tsx)、[`file-tree`](../components/motion/file-tree.tsx)、[`tool-result`](../components/agents/tool-result.tsx)。
 
 #### Hunch Prediction Markets · `hunch-social-prediction`
 
@@ -1030,7 +1030,7 @@ Web 插画目录本身不重复计为一个组件。十一项模板中，Weave�
 - 独立验收项：1. Folio Crypto Portfolio。
 - 家族专属验收：完整资产应用：演示登录、总览、资产/详情、钱包、流水、质押、关注、自选模型流式助手和设置都有 URL；地址跟踪、模拟换币/质押/领奖、搜索/链筛选、JSON 导出与确认重置可用且持久化；服务接入边界明确。
 - 完整模板公开功能分区：A complete workspace；Connected demo workflows；Your data, locally；A reusable design system；Ready to make your own。
-- 复用候选：[`workspace-shell`](../components/workspace/workspace-shell.tsx)、[`swap`](../components/motion/swap.tsx)、[`wallet-card`](../components/motion/wallet-card/index.tsx)、[`line-chart`](../components/charts/line-chart.tsx)。
+- 复用候选：[`workspace-sidebar`](../components/workspace/workspace-sidebar-shell.tsx)、[`swap`](../components/motion/swap.tsx)、[`wallet-card`](../components/motion/wallet-card/index.tsx)、[`line-chart`](../components/charts/line-chart.tsx)。
 
 #### Pair AI Workspace · `pair-ai-workspace`
 
@@ -1039,7 +1039,7 @@ Web 插画目录本身不重复计为一个组件。十一项模板中，Weave�
 - 独立验收项：1. Pair AI Workspace。
 - 家族专属验收：完整多会话 AI 前端：会话 URL、Composer、项目、重命名/归档/恢复、知识/附件预览、集成、设置、命令与帮助；浏览器本地演示清楚标注。
 - 完整模板公开功能分区：Conversation workspace；Projects and archives；Knowledge and context；Complete app screens；Responsive and themeable；Modular source and deployment。
-- 复用候选：[`workspace-shell`](../components/workspace/workspace-shell.tsx)、[`chat-app`](../components/agents/chat-app.tsx)、[`selector`](../components/motion/selector.tsx)。
+- 复用候选：[`workspace-sidebar`](../components/workspace/workspace-sidebar-shell.tsx)、[`chat-app`](../components/agents/chat-app.tsx)、[`selector`](../components/motion/selector.tsx)。
 
 #### AI Workspace · `ai-workspace-landing`
 

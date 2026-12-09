@@ -49,7 +49,7 @@ describe("custom component skill supplement", () => {
     const guide = await readFile(path.join(root, "skills/beui", policy.project.reference), "utf8");
     expect(guide).toContain("--branch rebuild/beui-workspace");
     expect(guide).toContain("git rev-parse HEAD");
-    expect(guide).toContain("WorkspaceShell");
+    expect(guide).toContain("WorkspaceSidebarShell");
     expect(guide).toContain("onPinnedChange(id, pinned)");
     expect(guide).toContain("The command runs in the consumer");
     expect(guide).toContain("Official beUI components can be freely combined");
@@ -65,7 +65,7 @@ describe("custom component skill supplement", () => {
     const custom = new Set(policy.project.entries.map((entry) => entry.slug));
     const mixed = data.evals.find((entry) => entry.id === "mixed-sources");
     if (!mixed) throw new Error("Missing mixed composition example");
-    expect(mixed.expected_slugs).toContain("workspace-shell");
+    expect(mixed.expected_slugs).toContain("workspace-sidebar");
     expect(mixed.expected_slugs).toContain("tabs");
     expect(mixed.not_slugs).toEqual([]);
     expect(data.evals.some((entry) => entry.expected_slugs.includes("chat-app"))).toBe(true);
@@ -80,8 +80,8 @@ describe("custom component skill supplement", () => {
 
 describe("local component export without a server", () => {
   test("shell includes real source, same-snapshot helpers, alias targets and MIT license", async () => {
-    const item = await createLocalRegistryItem("workspace-shell");
-    expect(item.name).toBe("workspace-shell");
+    const item = await createLocalRegistryItem("workspace-sidebar");
+    expect(item.name).toBe("workspace-sidebar");
     expect(item.registryDependencies).toEqual([]);
     expect(item.meta.repository).toBe("asharca/ui");
     expect(item.files.some((file) => file.path === "components/workspace/workspace-sidebar.tsx")).toBe(true);
@@ -104,9 +104,9 @@ describe("local component export without a server", () => {
 
   test("standalone tabs include their dependencies and validate custom export entry names", async () => {
     const item = await createLocalRegistryItem("workspace-tab-bar");
-    expect(item.files.some((file) => file.path === "components/workspace/workspace-shell.tsx")).toBe(false);
+    expect(item.files.some((file) => file.path === "components/workspace/workspace-sidebar-shell.tsx")).toBe(false);
     expect(item.files.some((file) => file.path === "components/motion/popover-morph.tsx")).toBe(true);
-    await expect(createLocalRegistryItem("workspace-sidebar")).rejects.toThrow("Not a project-owned");
+    await expect(createLocalRegistryItem("workspace-shell")).rejects.toThrow("Not a project-owned");
     await expect(createLocalRegistryItem("button-base")).rejects.toThrow("Not a project-owned");
     await expect(createLocalRegistryItem("../package.json")).rejects.toThrow("Not a project-owned");
   });
@@ -122,9 +122,9 @@ describe("local component export without a server", () => {
       expect(await readFile(output, "utf8")).toBe(original);
       const existing = path.join(temporary, "custom.json");
       await writeFile(existing, "my existing customization");
-      await expect(exportLocalComponent("workspace-shell", existing)).rejects.toThrow();
+      await expect(exportLocalComponent("workspace-sidebar", existing)).rejects.toThrow();
       expect(await readFile(existing, "utf8")).toBe("my existing customization");
-      await expect(exportLocalComponent("workspace-shell", path.join(temporary, "source.tsx"))).rejects.toThrow("new .json");
+      await expect(exportLocalComponent("workspace-sidebar", path.join(temporary, "source.tsx"))).rejects.toThrow("new .json");
     } finally { await rm(temporary, { recursive: true, force: true }); }
   });
 });

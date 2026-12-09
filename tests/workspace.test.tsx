@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, mock, test } from "bun:test";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { WorkspaceShell } from "@/components/workspace/workspace-shell";
+import { WorkspaceSidebarShell } from "@/components/workspace/workspace-sidebar-shell";
 import { WorkspaceTabBar, type WorkspaceTab } from "@/components/workspace/workspace-tab-bar";
 import { WorkspaceSidebar } from "@/components/workspace/workspace-sidebar";
 import { buildShadcnItem } from "@/lib/registry-server";
@@ -9,7 +9,7 @@ afterEach(cleanup);
 const tabs: WorkspaceTab[] = [{ id: "a", title: "概览", pinned: true }, { id: "b", title: "文档" }, { id: "c", title: "设置" }];
 describe("beUI workspace", () => {
   test("keeps the same child nodes while the sidebar folds and slots change", () => {
-    const view = (open: boolean) => <WorkspaceShell open={open} sidebar={<WorkspaceSidebar groups={[{ id: "nav", items: [{ id: "a", label: "概览" }] }]} />}><input aria-label="草稿" defaultValue="保持内容" /></WorkspaceShell>;
+    const view = (open: boolean) => <WorkspaceSidebarShell open={open} sidebar={<WorkspaceSidebar groups={[{ id: "nav", items: [{ id: "a", label: "概览" }] }]} />}><input aria-label="草稿" defaultValue="保持内容" /></WorkspaceSidebarShell>;
     const { rerender } = render(view(true));
     const input = screen.getByRole("textbox");
     fireEvent.change(input, { target: { value: "未提交的内容" } }); rerender(view(false));
@@ -17,7 +17,7 @@ describe("beUI workspace", () => {
     expect((input as HTMLInputElement).value).toBe("未提交的内容");
   });
   test("keeps the header trigger focused through repeated folds without stealing footer focus", () => {
-    const view = (open: boolean) => <WorkspaceShell open={open} sidebar={<WorkspaceSidebar
+    const view = (open: boolean) => <WorkspaceSidebarShell open={open} sidebar={<WorkspaceSidebar
       title="Workspace" logo={<span>W</span>} groups={[]}
       footer={<button type="button">Account</button>}
     />} />;
@@ -39,7 +39,7 @@ describe("beUI workspace", () => {
     const groups = [{ id: "work", title: "Workspace", items: [{ id: "agents", label: "Agents", children: [
       { id: "all", label: "All agents" }, { id: "runs", label: "Runs" }, { id: "disabled", label: "Unavailable", disabled: true },
     ] }] }];
-    const view = (activeId: string) => <WorkspaceShell sidebar={<WorkspaceSidebar groups={groups} activeId={activeId} onSelect={select} />} />;
+    const view = (activeId: string) => <WorkspaceSidebarShell sidebar={<WorkspaceSidebar groups={groups} activeId={activeId} onSelect={select} />} />;
     const { rerender } = render(view("all"));
     const parent = screen.getByRole("button", { name: "Agents" });
     expect(parent.getAttribute("aria-expanded")).toBe("true");
@@ -60,7 +60,7 @@ describe("beUI workspace", () => {
   });
   test("clicking an active parent in the icon rail expands the sidebar and keeps children reachable", () => {
     const groups = [{ id: "work", items: [{ id: "agents", label: "Agents", children: [{ id: "all", label: "All agents" }] }] }];
-    render(<WorkspaceShell defaultOpen={false} sidebar={<WorkspaceSidebar groups={groups} activeId="all" />} />);
+    render(<WorkspaceSidebarShell defaultOpen={false} sidebar={<WorkspaceSidebar groups={groups} activeId="all" />} />);
     const parent = screen.getByRole("button", { name: "Agents" });
     expect(screen.queryByRole("button", { name: "All agents" })).toBeNull();
     fireEvent.click(parent);

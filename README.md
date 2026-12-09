@@ -2,7 +2,7 @@
 
 项目仓库：[asharca/ui](https://github.com/asharca/ui)。项目链接、Star 统计和 Skill 安装均使用此仓库；上游来源与 MIT 署名另行保留。
 
-以 [beUI](https://github.com/starc007/ui-components) 的完整 Next.js / Bun 源码为基础，提供 Asharca 风格的 **Workspace Shell、Workspace Tab Bar 及其侧栏组合**，以及依据公开产品规范独立实现的 Web 组件、业务页面与完整应用。上游 MIT 许可和组件署名保留；不获取付费源码或叠加旧版 Vite/Registry 架构。
+以 [beUI](https://github.com/starc007/ui-components) 的完整 Next.js / Bun 源码为基础，提供 Asharca 风格的 **Workspace Sidebar、Workspace Tab Bar 及其侧栏组合**，以及依据公开产品规范独立实现的 Web 组件、业务页面与完整应用。上游 MIT 许可和组件署名保留；不获取付费源码或叠加旧版 Vite/Registry 架构。
 
 第三方依赖不自动适用本仓库的 MIT 许可。现有 `@paper-design/shaders-react` 使用 [PolyForm Shield 1.0.0](https://polyformproject.org/licenses/shield/1.0.0)，包含竞业限制及分发告知义务；发布组件库或商业分发前须核对用途是否获许可。公开预览可见不等于其源码、算法或素材可再分发。
 
@@ -17,7 +17,7 @@ bun run dev
 
 打开 **http://localhost:3000/workspace**。
 
-组件文档：`/components/blocks/workspace-shell`、`/components/blocks/workspace-tab-bar`。
+组件文档：`/components/blocks/workspace-sidebar`、`/components/blocks/workspace-tab-bar`。
 
 需要预先编译整个主站、避免首次访问时开发编译，可运行：
 
@@ -91,8 +91,7 @@ npx skills add asharca/ui --skill beui
 npx skills add /实际路径/asharca-ui-source/skills/beui --skill beui
 ```
 
-Skill 保留 `beui` 安装名，在官方组件的正常使用说明上，补充 **Workspace Shell、
-Workspace Sidebar 和 Workspace Tab Bar** 的安装、API 与组合示例。
+Skill 保留 `beui` 安装名，在官方组件的正常使用说明上，补充 **Workspace Sidebar 和 Workspace Tab Bar** 的安装、API 与组合示例。
 官方组件继续使用 `@beui/...` 和官方文档，可以与自定义组件自由组合；
 Skill 不设置禁止使用官方组件或强制判断组件归属的规则，也不要求部署网站或 MCP。
 
@@ -100,7 +99,7 @@ Skill 不设置禁止使用官方组件或强制判断组件归属的规则，�
 
 ```bash
 bun install --frozen-lockfile
-bun scripts/export-component.ts workspace-shell --out /绝对路径/新目录/workspace-shell.json
+bun scripts/export-component.ts workspace-sidebar --out /绝对路径/新目录/workspace-sidebar.json
 ```
 
 然后在业务项目中，先用 `shadcn add` 加该 JSON 的 `--dry-run` / `--diff`

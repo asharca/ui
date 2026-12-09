@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const workspace = (page) => page.locator('[data-workspace-shell]');
+const workspace = (page) => page.locator('[data-workspace-sidebar-shell]');
 const nav = (page, name) => workspace(page).getByRole('button', { name, exact: true });
 
 async function ready(page) {
@@ -82,7 +82,7 @@ test('mobile sidebar is usable and returns focus with no page overflow', async (
 });
 
 test('workspace Registry and docs use the beUI graph but a local install URL', async ({ page, request }) => {
-  for (const slug of ['workspace-shell', 'workspace-tab-bar']) {
+  for (const slug of ['workspace-sidebar', 'workspace-tab-bar']) {
     const response = await request.get(`/r/${slug}.json`);
     expect(response.ok()).toBe(true);
     const payload = await response.json();
@@ -90,7 +90,7 @@ test('workspace Registry and docs use the beUI graph but a local install URL', a
     expect(payload.files.some((file) => /agent-internal|registry\/ui|site\/preview/.test(file.path))).toBe(false);
     expect(payload.files.some((file) => file.path.includes('components/motion/'))).toBe(true);
     await page.goto(`/components/blocks/${slug}`);
-    await expect(page.getByRole('heading', { name: slug === 'workspace-shell' ? 'Workspace Shell' : 'Workspace Tab Bar', exact: true }).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: slug === 'workspace-sidebar' ? 'Workspace Sidebar' : 'Workspace Tab Bar', exact: true }).first()).toBeVisible();
     await expect(page.getByText(`http://localhost:3000/r/`, { exact: true }).first()).toBeVisible();
   }
 });

@@ -67,8 +67,8 @@ jobs:
           for attempt in $(seq 1 18); do
             if curl --fail --silent --show-error "$base/build-info.json?commit=$EXPECTED_SHA" | jq -e --arg sha "$EXPECTED_SHA" '.commit == $sha' >/dev/null; then
               curl --fail --silent --show-error "$base/workspace/" -o /dev/null
-              curl --fail --silent --show-error "$base/components/blocks/workspace-shell.md" -o /dev/null
-              curl --fail --silent --show-error "$base/r/workspace-shell.json" | jq -e '.name == "workspace-shell" and (.files | length > 0)' >/dev/null
+              curl --fail --silent --show-error "$base/components/blocks/workspace-sidebar.md" -o /dev/null
+              curl --fail --silent --show-error "$base/r/workspace-sidebar.json" | jq -e '.name == "workspace-sidebar" and (.files | length > 0)' >/dev/null
               curl --fail --silent --show-error "$base/llms.txt" | grep -F "$base/components/blocks/workspace-tab-bar.md"
               echo "Verified live Pages commit $EXPECTED_SHA at $base"
               exit 0

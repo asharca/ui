@@ -13,7 +13,7 @@ test("the downloadable agent guide supplements official use with custom componen
   const guide = buildGuideMarkdown("ai-agents");
   expect(guide).toContain("Official beUI components remain available");
   expect(guide).toContain("source-policy.json");
-  expect(guide).toContain("bun scripts/export-component.ts workspace-shell");
+  expect(guide).toContain("bun scripts/export-component.ts workspace-sidebar");
   expect(guide).toContain("MCP server (optional)");
   expect(guide).toContain("--dry-run");
   expect(guide).toContain("--diff");

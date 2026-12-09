@@ -16,10 +16,10 @@ export async function verifyPages(directory: string, siteUrl: string) {
     }
   }
   await walk("");
-  const files = ["index.html", "workspace/index.html", "components/blocks/workspace-shell/index.html", "components/blocks/workspace-tab-bar/index.html", "components/blocks/workspace-shell.md", "components/blocks/workspace-tab-bar.md", "r/workspace-shell.json", "r/workspace-tab-bar.json", "r/index.json", "r/workspace-shell/detail.json", "r/workspace-shell/raw.txt", "llms.txt", "build-info.json", ".nojekyll", "api/github-stars.json", "robots.txt", "sitemap.xml", "manifest.webmanifest"];
+  const files = ["index.html", "workspace/index.html", "components/blocks/workspace-sidebar/index.html", "components/blocks/workspace-tab-bar/index.html", "components/blocks/workspace-sidebar.md", "components/blocks/workspace-tab-bar.md", "r/workspace-sidebar.json", "r/workspace-tab-bar.json", "r/index.json", "r/workspace-sidebar/detail.json", "r/workspace-sidebar/raw.txt", "llms.txt", "build-info.json", ".nojekyll", "api/github-stars.json", "robots.txt", "sitemap.xml", "manifest.webmanifest"];
   for (const file of files) if (!available.has(file)) throw new Error(`Missing publication file: ${file}`);
   const llms = await readFile(path.join(root, "llms.txt"), "utf8");
-  for (const slug of ["workspace-shell", "workspace-tab-bar"]) {
+  for (const slug of ["workspace-sidebar", "workspace-tab-bar"]) {
     if (!llms.includes(`${siteUrl}/components/blocks/${slug}.md`)) throw new Error(`Wrong documentation URL: ${slug}`);
     const item = JSON.parse(await readFile(path.join(root, `r/${slug}.json`), "utf8"));
     if (item.name !== slug || !item.files?.length || item.files.some((entry: { content?: string }) => !entry.content)) throw new Error(`Incomplete install JSON: ${slug}`);

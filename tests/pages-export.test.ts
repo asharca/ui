@@ -16,9 +16,9 @@ describe("GitHub Pages publication adapter", () => {
   });
   test("uses explicit JSON and text extensions without redirecting install items", () => {
     expect(staticResourcePath("/r")).toBe("/r/index.json");
-    expect(staticResourcePath("/r/workspace-shell")).toBe("/r/workspace-shell/detail.json");
-    expect(staticResourcePath("/r/workspace-shell/raw")).toBe("/r/workspace-shell/raw.txt");
-    expect(staticResourcePath("/r/workspace-shell.json")).toBe("/r/workspace-shell.json");
+    expect(staticResourcePath("/r/workspace-sidebar")).toBe("/r/workspace-sidebar/detail.json");
+    expect(staticResourcePath("/r/workspace-sidebar/raw")).toBe("/r/workspace-sidebar/raw.txt");
+    expect(staticResourcePath("/r/workspace-sidebar.json")).toBe("/r/workspace-sidebar.json");
     expect(staticResourcePath("/r/registry.json")).toBe("/r/registry.json");
     expect(staticResourcePath("/r/{slug}")).toBe("/r/{slug}/detail.json");
     expect(staticResourcePath("/native/r")).toBe("/native/r/index.json");

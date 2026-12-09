@@ -205,7 +205,6 @@ export const webPreviews: Record<string, ComponentType> = {
   "CalendarAppointmentBookingPreview": dynamic(() => import("./blocks/calendar-appointment-booking.preview").then((module) => module.CalendarAppointmentBookingPreview)),
   "CalendarPlannerPreview": dynamic(() => import("./blocks/calendar-calendar-planner.preview").then((module) => module.CalendarPlannerPreview)),
   "SidebarRailPreview": dynamic(() => import("./blocks/sidebar-rail-sidebar.preview").then((module) => module.SidebarRailPreview)),
-  "SidebarWorkspacePreview": dynamic(() => import("./blocks/sidebar-workspace-sidebar.preview").then((module) => module.SidebarWorkspacePreview)),
   "SidebarOffCanvasPreview": dynamic(() => import("./blocks/sidebar-off-canvas-sidebar.preview").then((module) => module.SidebarOffCanvasPreview)),
   "FileManagerWorkspacePreview": dynamic(() => import("./blocks/file-manager-file-workspace.preview").then((module) => module.FileManagerWorkspacePreview)),
   "blocks/conversion-funnel-conversion-funnel": dynamic(() => import("./blocks/conversion-funnel-conversion-funnel.preview").then((module) => module.ConversionFunnelPreview)),

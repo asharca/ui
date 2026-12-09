@@ -52,8 +52,8 @@ export const componentAbout: Partial<Record<string, ComponentAbout>> = {
       { question: "Can I change the trigger or layout?", answer: "Use triggerVariant for pill, field or workspace chrome, layout for list or grid, and classNames to style individual parts." },
     ],
   },
-  "workspace-shell": {
-    overview: "Workspace Shell is Asharca's inset application layout, composed with beUI Animated Sidebar. It supplies shared chrome, a collapsible navigation area, header and footer slots and a scrollable content surface while the host owns page data, the active view and persistence.",
+  "workspace-sidebar": {
+    overview: "Workspace Sidebar is Asharca's inset application layout, composed with beUI Animated Sidebar. It supplies shared chrome, a collapsible navigation area, header and footer slots and a scrollable content surface while the host owns page data, the active view and persistence.",
     useWhen: [
       "An editor or dashboard needs sidebar navigation beside a single content surface.",
       "A workspace should keep drafts while users move between sidebar destinations.",
@@ -61,9 +61,9 @@ export const componentAbout: Partial<Record<string, ComponentAbout>> = {
     ],
     accessibility: "The shell composes beUI's keyboard-accessible sidebar and focus-managed mobile sheet. The host must label its content and provide an explicit outer height.",
     faq: [
-      { question: "Does Workspace Shell manage application state?", answer: "No. The host controls the active view, document data and saving. The example keeps drafts in host state so moving between sidebar destinations does not lose them." },
+      { question: "Does Workspace Sidebar manage application state?", answer: "No. The host controls the active view, document data and saving. The example keeps drafts in host state so moving between sidebar destinations does not lose them." },
       { question: "How do I control scrolling?", answer: "Give the shell an explicit height, such as h-dvh. Use scroll=content for an independently scrolling content area or scroll=none when an editor or chat owns its scrolling." },
-      { question: "How do I install the Asharca workspace components?", answer: "Use this site's workspace-shell registry JSON or export it with scripts/export-component.ts from the Asharca source checkout. It is not published as @beui/workspace-shell in the official registry." },
+      { question: "How do I install the Asharca workspace components?", answer: "Use this site's workspace-sidebar registry JSON or export it with scripts/export-component.ts from the Asharca source checkout. It is not published as @beui/workspace-sidebar in the official registry." },
     ],
   },
   "workspace-tab-bar": {

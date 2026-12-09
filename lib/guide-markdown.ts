@@ -106,7 +106,7 @@ const visible = {
       "Use official beUI components with additional Asharca workspace APIs, installation steps and examples; no self-hosted service is required.",
     body: `## Agent skill
 
-The asharca/ui edition of the beui skill supplements normal beUI usage with WorkspaceShell, WorkspaceSidebar and WorkspaceTabBar installation, APIs and examples. Official beUI components remain available and can be freely combined with these additions. Choose components that fit the interface and the user's preferences.
+The asharca/ui edition of the beui skill supplements normal beUI usage with WorkspaceSidebarShell, WorkspaceSidebar and WorkspaceTabBar installation, APIs and examples. Official beUI components remain available and can be freely combined with these additions. Choose components that fit the interface and the user's preferences.
 
 After the changes are merged into the default branch:
 
@@ -129,15 +129,15 @@ A skill install supplies documentation, not the whole component repository. From
 \`\`\`bash
 git rev-parse HEAD
 bun install --frozen-lockfile
-bun scripts/export-component.ts workspace-shell --out /absolute/new-directory/workspace-shell.json
+bun scripts/export-component.ts workspace-sidebar --out /absolute/new-directory/workspace-sidebar.json
 \`\`\`
 
 Then in the configured consumer, review the proposed changes before installing:
 
 \`\`\`bash
-npx shadcn@latest add /absolute/new-directory/workspace-shell.json --dry-run
-npx shadcn@latest add /absolute/new-directory/workspace-shell.json --diff
-npx shadcn@latest add /absolute/new-directory/workspace-shell.json
+npx shadcn@latest add /absolute/new-directory/workspace-sidebar.json --dry-run
+npx shadcn@latest add /absolute/new-directory/workspace-sidebar.json --diff
+npx shadcn@latest add /absolute/new-directory/workspace-sidebar.json
 \`\`\`
 
 The exporter includes all required source files, helpers and the MIT license without starting Next.js or MCP. The custom entry inventory is skills/beui/source-policy.json; APIs and examples are in skills/beui/references/workspace.md. The inventory is reference data, not a restriction on using official components. Review shared-file changes and preserve the consuming project's customizations.

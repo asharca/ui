@@ -7,7 +7,7 @@ import Image from "next/image";
 import { Button } from "@/components/motion/button/base";
 import { AnimatedSidebarTrigger, useAnimatedSidebar } from "@/components/motion/animated-sidebar";
 import { MorphPopover, MorphPopoverContent, MorphPopoverTrigger } from "@/components/motion/popover-morph";
-import { WorkspaceShell } from "@/components/workspace/workspace-shell";
+import { WorkspaceSidebarShell } from "@/components/workspace/workspace-sidebar-shell";
 import { WorkspaceSidebar, type WorkspaceSidebarGroup } from "@/components/workspace/workspace-sidebar";
 
 const destinations = [
@@ -132,7 +132,7 @@ export function WorkspaceDemo({ fullPage = false }: { fullPage?: boolean }) {
   function select(id: string) {
     if (pages.some((candidate) => candidate.id === id)) setActive(id);
   }
-  return <WorkspaceShell className={fullPage ? "h-dvh" : "h-[640px] rounded-2xl"} open={open} onOpenChange={setOpen} openMobile={mobileOpen} onOpenMobileChange={setMobileOpen}
+  return <WorkspaceSidebarShell className={fullPage ? "h-dvh" : "h-[640px] rounded-2xl"} open={open} onOpenChange={setOpen} openMobile={mobileOpen} onOpenMobileChange={setMobileOpen}
     sidebar={<WorkspaceSidebarFooterBridge title="Asharca Workspace" logo={<Image src="/beui-mark.png" alt="" aria-hidden="true" width={28} height={28} className="size-7 rounded-lg" />} groups={groups} activeId={page.id} onSelect={select} />}
     mobileHeader={<><AnimatedSidebarTrigger aria-label="打开工作区导航" className="size-8"><Menu className="size-4" /></AnimatedSidebarTrigger><span className="text-xs font-medium">Asharca Workspace</span></>}
     footer={<div className="flex h-8 items-center justify-between gap-2 border-t border-border/50 px-5 text-[11px] text-muted-foreground"><span>基于 beUI · 本地示例</span><span>{unsaved ? `${unsaved} 个便签未保存` : "便签已全部保存"}</span></div>}>
@@ -149,7 +149,7 @@ export function WorkspaceDemo({ fullPage = false }: { fullPage?: boolean }) {
         <textarea id={noteId} aria-label={`${page.label}便签`} value={notes[page.id] ?? ""} maxLength={20000} onChange={(event) => setNotes((current) => ({ ...current, [page.id]: event.target.value }))} placeholder="写下当前任务，切换页面后内容仍会保留。" className="min-h-36 w-full resize-y rounded-lg bg-muted/35 p-3 text-sm leading-6 outline-none focus-visible:ring-2 focus-visible:ring-ring" />
       </section>
     </div>
-  </WorkspaceShell>;
+  </WorkspaceSidebarShell>;
 }
 
-export function WorkspaceShellPreview() { return <div className="w-full min-w-0"><WorkspaceDemo /><a href="/workspace" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs text-muted-foreground underline underline-offset-4">打开独立工作区演示</a></div>; }
+export function WorkspaceSidebarPreview() { return <div className="w-full min-w-0"><WorkspaceDemo /><a href="/workspace" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-xs text-muted-foreground underline underline-offset-4">打开独立工作区演示</a></div>; }
