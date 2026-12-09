@@ -17,7 +17,7 @@ export const changelogEntries: ChangelogEntry[] = [
       },
       {
         type: "fixed",
-        text: "Table no longer leaves a blank column on the right while a width-less column can take the remaining space, and the sticky header's band continues under a classic vertical scrollbar instead of ending in a notch.",
+        text: "Table no longer leaves a blank column on the right while a width-less column can take the remaining space. Its scrollbars now overlay the rows and hide until hover or scrolling, so a classic scrollbar no longer pushes a gutter beside the header; the thumbs can be dragged.",
         component: "table",
       },
     ],
