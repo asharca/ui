@@ -8,12 +8,17 @@ import type { ChangelogEntry } from "@/lib/changelog/types";
 export const changelogEntries: ChangelogEntry[] = [
   {
     date: "2026-12-07",
-    title: "Workspace Shell without a built-in tab bar, and Table layout fixes",
+    title: "Workspace Sidebar replaces Workspace Shell, and Table layout fixes",
     items: [
       {
         type: "improved",
-        text: "Workspace Shell drops its tab bar slot and the openWorkspaceWindow helper; its demo switches views from the sidebar. Workspace Tab Bar is now a standalone component placed above any content surface. Workspace Sidebar groups now sit as close together as their rows, and the demo's second-level items no longer show icons.",
-        component: "workspace-shell",
+        text: "Workspace Shell is now Workspace Sidebar: the page and install entry move to workspace-sidebar and the component is renamed WorkspaceSidebarShell. It drops its tab bar slot and the openWorkspaceWindow helper, and its demo switches views from the sidebar. Workspace Tab Bar is now a standalone component placed above any content surface. Sidebar groups sit as close together as their rows, and second-level items without icons no longer show a dot.",
+        component: "workspace-sidebar",
+      },
+      {
+        type: "improved",
+        text: "Animated Sidebar drops its Workspace sidebar example and the sidebar-workspace-sidebar install entry.",
+        component: "animated-sidebar",
       },
       {
         type: "fixed",
@@ -135,7 +140,7 @@ export const changelogEntries: ChangelogEntry[] = [
       {
         type: "improved",
         text: "Component docs add expanded previews, replay controls, related components and previous or next navigation. Workspace source installation keeps its downstream registry URLs.",
-        component: "workspace-shell",
+        component: "workspace-sidebar",
       },
       {
         type: "new",

@@ -1,6 +1,6 @@
 ---
 name: beui
-description: "Use beUI animated React components with additional Asharca Workspace Shell, Workspace Sidebar and Workspace Tab Bar examples. Includes official @beui installation, custom component APIs and local source export without deploying a website or MCP. Use for motion UI, agent/chat interfaces and browser-like workspaces."
+description: "Use beUI animated React components with additional Asharca Workspace Sidebar and Workspace Tab Bar examples. Includes official @beui installation, custom component APIs and local source export without deploying a website or MCP. Use for motion UI, agent/chat interfaces and browser-like workspaces."
 ---
 
 # beUI with Asharca workspace components
@@ -37,11 +37,11 @@ ChatApp, buttons, menus and message components.
 
 | Component | What it adds | Local install entry |
 | --- | --- | --- |
-| `WorkspaceShell` | Shared chrome and an inset content surface, with sidebar, header and footer slots | `workspace-shell` |
-| `WorkspaceSidebar` | Grouped navigation composed from beUI AnimatedSidebar | Included with `workspace-shell` |
+| `WorkspaceSidebarShell` | Shared chrome and an inset content surface, with sidebar, header and footer slots | `workspace-sidebar` |
+| `WorkspaceSidebar` | Grouped navigation composed from beUI AnimatedSidebar | Included with `workspace-sidebar` |
 | `WorkspaceTabBar` | Browser-like tabs with pin, close, reorder and window callbacks; place above any content surface | `workspace-tab-bar` |
 
-`WorkspaceShell` accepts beUI sidebar provider props such as `open`, `defaultOpen`
+`WorkspaceSidebarShell` accepts beUI sidebar provider props such as `open`, `defaultOpen`
 and `onOpenChange`, plus `sidebar`, `mobileHeader`, `header`, `footer`,
 `scroll` and `contentProps`. Give the container an explicit height.
 
@@ -69,7 +69,7 @@ From the source checkout:
 
 ```bash
 bun install --frozen-lockfile
-bun scripts/export-component.ts workspace-shell --out /absolute/new-directory/workspace-shell.json
+bun scripts/export-component.ts workspace-sidebar --out /absolute/new-directory/workspace-sidebar.json
 # For the standalone tab bar:
 bun scripts/export-component.ts workspace-tab-bar --out /absolute/new-directory/workspace-tab-bar.json
 ```
@@ -81,9 +81,9 @@ consumer. Use a new output path; existing files are preserved.
 Then, from the configured consuming project:
 
 ```bash
-npx shadcn@latest add /absolute/new-directory/workspace-shell.json --dry-run
-npx shadcn@latest add /absolute/new-directory/workspace-shell.json --diff
-npx shadcn@latest add /absolute/new-directory/workspace-shell.json
+npx shadcn@latest add /absolute/new-directory/workspace-sidebar.json --dry-run
+npx shadcn@latest add /absolute/new-directory/workspace-sidebar.json --diff
+npx shadcn@latest add /absolute/new-directory/workspace-sidebar.json
 ```
 
 Use the project's package runner and review the files/dependencies before

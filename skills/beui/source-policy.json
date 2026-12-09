@@ -13,13 +13,13 @@
     "reference": "references/workspace.md",
     "entries": [
       {
-        "slug": "workspace-shell",
+        "slug": "workspace-sidebar",
         "category": "blocks",
         "files": [
-          "components/workspace/workspace-shell.tsx",
+          "components/workspace/workspace-sidebar-shell.tsx",
           "components/workspace/workspace-sidebar.tsx"
         ],
-        "exports": ["WorkspaceShell", "WorkspaceSidebar"]
+        "exports": ["WorkspaceSidebarShell", "WorkspaceSidebar"]
       },
       {
         "slug": "workspace-tab-bar",

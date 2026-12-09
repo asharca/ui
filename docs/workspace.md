@@ -1,4 +1,4 @@
-# Workspace Shell 与 Tab Bar
+# Workspace Sidebar 与 Tab Bar
 
 本仓库现在以 beUI 的 Next.js / Bun 工程为基础，不再采用旧版 Vite 站点和扁平化 Registry。仅把 Asharca 原工作区的布局与标签行为适配为 beUI 组件组合。beUI 其他组件、示例和依赖图沿用上游结构；无需保留或安装旧版 `@asharca/ui`。
 
@@ -17,7 +17,7 @@ bun run dev
 
 两个组件的文档页面是：
 
-- `/components/blocks/workspace-shell`
+- `/components/blocks/workspace-sidebar`
 - `/components/blocks/workspace-tab-bar`
 
 已有旧工作目录时，先提交或备份本地改动，再执行：
@@ -36,18 +36,18 @@ bun run dev
 
 | 路径 | 作用 |
 | --- | --- |
-| `components/workspace/workspace-shell.tsx` | 共享底色、内嵌圆角内容面板、标题/底部/移动入口及滚动槽位 |
+| `components/workspace/workspace-sidebar-shell.tsx` | 共享底色、内嵌圆角内容面板、标题/底部/移动入口及滚动槽位 |
 | `components/workspace/workspace-sidebar.tsx` | 复用 beUI AnimatedSidebar 的工作区导航组合 |
 | `components/workspace/workspace-tab-bar.tsx` | 独立的浏览器式标签栏，放在宿主自己的内容面板上方 |
-| `components/previews/blocks/workspace-shell.preview.tsx` | 可交互的演示状态与便签 |
+| `components/previews/blocks/workspace-sidebar.preview.tsx` | 可交互的演示状态与便签 |
 | `components/previews/blocks/workspace-tab-bar.preview.tsx` | 单独标签栏示例 |
 | `app/workspace/page.tsx` | 独立工作区路由 |
 
-Shell 直接使用 beUI `AnimatedSidebarProvider`；侧栏使用其菜单、折叠和移动抽屉；标签栏操作使用 beUI `Button`、`MorphPopover`。没有继续复制另一份 beUI 引擎，也没有把所有旧组件改名后塞入依赖目录。
+`WorkspaceSidebarShell` 直接使用 beUI `AnimatedSidebarProvider`；侧栏使用其菜单、折叠和移动抽屉；标签栏操作使用 beUI `Button`、`MorphPopover`。没有继续复制另一份 beUI 引擎，也没有把所有旧组件改名后塞入依赖目录。
 
 ## 布局与行为
 
-Shell 默认共享 muted 底色和 12px 内容圆角，不再提供标签栏槽位。侧栏展开 224px、收起 64px，可通过 provider 样式覆盖 `--sidebar-width` / `--sidebar-width-icon`。`--workspace-gap`、`--workspace-radius`、`--workspace-shell-background`、`--workspace-surface` 控制工作区外观。
+`WorkspaceSidebarShell` 默认共享 muted 底色和 12px 内容圆角，不再提供标签栏槽位。侧栏展开 224px、收起 64px，可通过 provider 样式覆盖 `--sidebar-width` / `--sidebar-width-icon`。`--workspace-gap`、`--workspace-radius`、`--workspace-sidebar-shell-background`、`--workspace-surface` 控制工作区外观。
 
 `WorkspaceSidebar` 的 `logo` 与下方菜单图标共用水平中心线。桌面收起时头部行高 36px，仅显示 logo；hover 时 logo 向下退出、展开图标从右向左滑入，移开后反向恢复。键盘聚焦同样显示展开图标；未提供 logo 时始终保留按钮图标。展开后行高 64px，按钮随侧栏右边缘移动，标题在按钮左侧逐步揭示，不再对每帧测得的宽度追加弹簧。触屏不触发装饰性 hover，减少动态效果偏好下直接切换。
 
@@ -69,7 +69,7 @@ Shell 默认共享 muted 底色和 12px 内容圆角，不再提供标签栏槽�
 
 `select` 应在一级叶子项和二级子项中查找对应页面，再切换内容；演示已包含 Agents、MCP 服务和项目文件的两级目录。
 
-`WorkspaceShell` 必须有明确的外部高度；全屏示例使用 `h-dvh`。`scroll="content"` 让内容独立滚动，`scroll="none"` 把滚动交给编辑器或聊天组件。当前页面、数据和保存逻辑都由宿主控制。
+`WorkspaceSidebarShell` 必须有明确的外部高度；全屏示例使用 `h-dvh`。`scroll="content"` 让内容独立滚动，`scroll="none"` 把滚动交给编辑器或聊天组件。当前页面、数据和保存逻辑都由宿主控制。
 
 `WorkspaceTabBar` 是独立组件，支持固定/取消固定、关闭、新建、拖动重排、中键关闭、可选双击关闭、方向键/Home/End/Delete，以及 Alt+方向键排序。重排不跨越固定分组，固定或不可关闭标签、最后一个标签不触发关闭回调。减少动态效果偏好下关闭跨标签的选中面移动。标签按钮与关闭/更多按钮是兄弟节点，不嵌套交互控件。把它放在内容面板上方；首个标签激活时标签条带 `data-leading-active="true"`，宿主可据此取消面板左上角圆角。`onOpenInNewWindow` 只发出宿主回调，窗口如何打开由宿主决定。
 
@@ -80,7 +80,7 @@ Shell 默认共享 muted 底色和 12px 内容圆角，不再提供标签栏槽�
 ## Skill 与无需部署的源码安装
 
 本仓库的 `skills/beui/SKILL.md` 保留 beUI 的正常安装与使用方式，补充自定义
-Shell、Sidebar 和 Tab Bar 的 API、源码安装与组合示例。
+WorkspaceSidebarShell、WorkspaceSidebar 和 Tab Bar 的 API、源码安装与组合示例。
 官方组件可以照常使用，也可以放进工作区的内容和操作区域。
 `skills/beui/source-policy.json` 是自定义组件导出的入口索引，不设置官方组件禁用规则。
 
@@ -88,7 +88,7 @@ Shell、Sidebar 和 Tab Bar 的 API、源码安装与组合示例。
 
 ```bash
 bun install --frozen-lockfile
-bun scripts/export-component.ts workspace-shell --out /绝对路径/新目录/workspace-shell.json
+bun scripts/export-component.ts workspace-sidebar --out /绝对路径/新目录/workspace-sidebar.json
 ```
 
 然后在已配置 shadcn 的业务项目里，先用同一本地 JSON 的 `--dry-run`、
@@ -102,16 +102,16 @@ Motion 组件等共享文件的差异，保留业务定制及现有主题。
 本地服务启动后，在已初始化 shadcn 的消费项目中也可以安装：
 
 ```bash
-npx shadcn@latest add http://localhost:3000/r/workspace-shell.json
+npx shadcn@latest add http://localhost:3000/r/workspace-sidebar.json
 npx shadcn@latest add http://localhost:3000/r/workspace-tab-bar.json
 ```
 
-Registry 会解析 beUI 源码依赖并一并安装。这里的 `@beui/workspace-shell` **不是**官方 beUI 已发布的命名空间条目。部署自有域名时设置 `NEXT_PUBLIC_SITE_URL=https://你的域名` 后重新构建，工作区文档会使用自有 Registry 地址。原上游组件入口仍保留 `@beui` 官方地址。
+Registry 会解析 beUI 源码依赖并一并安装。这里的 `@beui/workspace-sidebar` **不是**官方 beUI 已发布的命名空间条目。部署自有域名时设置 `NEXT_PUBLIC_SITE_URL=https://你的域名` 后重新构建，工作区文档会使用自有 Registry 地址。原上游组件入口仍保留 `@beui` 官方地址。
 
 Pages 发布完成后可直接使用：
 
 ```bash
-npx shadcn@latest add https://asharca.github.io/ui/r/workspace-shell.json
+npx shadcn@latest add https://asharca.github.io/ui/r/workspace-sidebar.json
 npx shadcn@latest add https://asharca.github.io/ui/r/workspace-tab-bar.json
 ```
 
@@ -120,7 +120,7 @@ npx shadcn@latest add https://asharca.github.io/ui/r/workspace-tab-bar.json
 这两个 Markdown 路径保持固定：
 
 ```text
-/components/blocks/workspace-shell.md
+/components/blocks/workspace-sidebar.md
 /components/blocks/workspace-tab-bar.md
 ```
 

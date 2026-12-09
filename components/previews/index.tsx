@@ -69,7 +69,7 @@ export const previews: Record<string, ComponentType> = {
   "charts/composition-chart": dynamic(() =>
     import("./charts/composition-chart.preview").then((m) => m.CompositionChartPreview),
   ),
-  "blocks/workspace-shell": dynamic(() => import("./blocks/workspace-shell.preview").then((m) => m.WorkspaceShellPreview)),
+  "blocks/workspace-sidebar": dynamic(() => import("./blocks/workspace-sidebar.preview").then((m) => m.WorkspaceSidebarPreview)),
   "blocks/workspace-tab-bar": dynamic(() => import("./blocks/workspace-tab-bar.preview").then((m) => m.WorkspaceTabBarPreview)),
   "agents/chat-app": dynamic(() =>
     import("./agents/chat-app.preview").then(

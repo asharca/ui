@@ -1940,10 +1940,10 @@ export const registry: CategoryEntry[] = withWebCatalog([
       "Product-ready animated React UI blocks built with Motion and Tailwind CSS, available as customizable copy-paste source.",
     components: [
       {
-        slug: "workspace-shell",
-        name: "Workspace Shell",
+        slug: "workspace-sidebar",
+        name: "Workspace Sidebar",
         description: "An inset workspace on beUI: shared chrome, a collapsible sidebar and a content surface with header and footer slots.",
-        file: "components/workspace/workspace-shell.tsx",
+        file: "components/workspace/workspace-sidebar-shell.tsx",
         extraFiles: ["components/workspace/workspace-sidebar.tsx"],
         badge: "new", launchedAt: "2026-09-24",
       },

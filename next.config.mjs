@@ -63,6 +63,7 @@ const LEGACY_COMPONENT_REDIRECTS = [
   ["/components/motion/use-row-selection", "/components/motion/table"],
   ["/components/motion/create-menu", "/components/blocks/bloom-menu"],
   ["/components/blocks/create-menu", "/components/blocks/bloom-menu"],
+  ["/components/blocks/workspace-shell", "/components/blocks/workspace-sidebar"],
   ["/components/blocks/constants", "/components/blocks/swap"],
   ["/components/blocks/controls", "/components/blocks/swap"],
   ["/components/blocks/data", "/components/blocks/swap"],
