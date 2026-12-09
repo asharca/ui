@@ -63,7 +63,7 @@ const COMPONENT_DATES = {
   "motion/bounce-sidebar": { publishedAt: "2026-07-22", updatedAt: "2026-11-04" },
   "motion/animated-sidebar": {
     publishedAt: "2026-07-29",
-    updatedAt: "2026-11-06",
+    updatedAt: "2026-12-09",
   },
   "motion/file-tree": { publishedAt: "2026-08-27", updatedAt: "2026-11-04" },
   "motion/preview-rail": { publishedAt: "2026-07-11", updatedAt: "2026-09-25" },

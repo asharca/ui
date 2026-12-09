@@ -1,6 +1,6 @@
 "use client";
 
-import { Bot, Boxes, Check, ChevronsUpDown, CircleUserRound, Command, FileText, Folder, LayoutDashboard, LogOut, Menu, MessageSquare, Moon, MoreHorizontal, Play, Plug, Settings2, Sun } from "lucide-react";
+import { Bot, Boxes, Check, ChevronsUpDown, CircleUserRound, Command, FileText, Folder, LayoutDashboard, LogOut, Menu, Moon, MoreHorizontal, Plug, Settings2, Sun } from "lucide-react";
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { useTheme } from "next-themes";
 import Image from "next/image";
@@ -13,17 +13,17 @@ import { WorkspaceSidebar, type WorkspaceSidebarGroup } from "@/components/works
 const destinations = [
   { id: "overview", label: "概览", icon: <LayoutDashboard /> },
   { id: "agent-group", label: "Agents", icon: <Bot />, children: [
-    { id: "agents", label: "全部 Agents", icon: <Bot /> },
-    { id: "conversations", label: "对话", icon: <MessageSquare />, badge: "12" },
-    { id: "runs", label: "运行记录", icon: <Play /> },
+    { id: "agents", label: "全部 Agents" },
+    { id: "conversations", label: "对话", badge: "12" },
+    { id: "runs", label: "运行记录" },
   ] },
   { id: "mcp-group", label: "MCP 服务", icon: <Plug />, children: [
-    { id: "mcp", label: "全部服务", icon: <Plug /> },
-    { id: "connections", label: "连接配置", icon: <Settings2 /> },
+    { id: "mcp", label: "全部服务" },
+    { id: "connections", label: "连接配置" },
   ] },
   { id: "file-group", label: "项目文件", icon: <Folder />, children: [
-    { id: "files", label: "全部文件", icon: <FileText /> },
-    { id: "recent-files", label: "最近打开", icon: <Folder /> },
+    { id: "files", label: "全部文件" },
+    { id: "recent-files", label: "最近打开" },
   ] },
 ];
 const groups: WorkspaceSidebarGroup[] = [

@@ -12,7 +12,7 @@ export const changelogEntries: ChangelogEntry[] = [
     items: [
       {
         type: "improved",
-        text: "Workspace Shell drops its tab bar slot and the openWorkspaceWindow helper; its demo switches views from the sidebar. Workspace Tab Bar is now a standalone component placed above any content surface.",
+        text: "Workspace Shell drops its tab bar slot and the openWorkspaceWindow helper; its demo switches views from the sidebar. Workspace Tab Bar is now a standalone component placed above any content surface. Workspace Sidebar groups now sit as close together as their rows, and the demo's second-level items no longer show icons.",
         component: "workspace-shell",
       },
       {

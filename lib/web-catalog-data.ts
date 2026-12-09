@@ -7698,7 +7698,7 @@ export const webCatalogDates: Record<string, { publishedAt: string; updatedAt: s
   },
   "motion/animated-sidebar": {
     "publishedAt": "2026-07-29",
-    "updatedAt": "2026-11-06"
+    "updatedAt": "2026-12-09"
   },
   "blocks/file-manager": {
     "publishedAt": "2026-11-04",

@@ -61,8 +61,8 @@ content remains vertically centered while the logo keeps its horizontal anchor.
 Compact hover starts a fresh interaction: the logo slides down with SPRING_LAYOUT,
 without a clipping edge. Logo and toggle opacity use a separate 140ms EASE_OUT
 tween so rapid hover reversals cannot inherit spring velocity and briefly brighten.
-Menu groups have spacing but no visible headings; `groups[].title` supplies only
-the accessible group name. Rows share a 4px gap. The footer has a subtle top
+Menu groups have no visible headings; `groups[].title` supplies only the
+accessible group name. Rows and groups share the same 4px gap. The footer has a subtle top
 divider; demo footer icons keep the same left padding and row height in both
 states. Footer menus reuse `MorphPopover` with an opaque background, border and
 contour shadow to separate them from the muted sidebar. Reduced motion switches

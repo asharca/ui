@@ -166,7 +166,7 @@ export function WorkspaceSidebar({ groups, activeId, onSelect, title = "工作�
         )}
       </motion.div>
     </AnimatedSidebarHeader>
-    <AnimatedSidebarContent className="gap-6 px-3.5 py-3 [scrollbar-width:none]">
+    <AnimatedSidebarContent className="gap-1 px-3.5 py-3 [scrollbar-width:none]">
       {groups.map((group) => <AnimatedSidebarGroup key={group.id} role="group" aria-label={group.title} className="px-0 py-0">
         <AnimatedSidebarMenu className="gap-1">
           {group.items.map((item) => <WorkspaceNavigationItem key={item.id} item={item} activeId={activeId} onSelect={onSelect} compact={compact} />)}
