@@ -302,10 +302,21 @@ function buildCatalogSections(): CatalogSection[] {
   const agentsCat = registry.find((c) => c.slug === "agents");
   const blocksCat = registry.find((c) => c.slug === "blocks");
   const chartsCat = registry.find((c) => c.slug === "charts");
+  const casinoCat = registry.find((c) => c.slug === "casino");
+  const microCat = registry.find((c) => c.slug === "micro-interactions");
+  const soundsCat = registry.find((c) => c.slug === "sounds");
 
-  const componentsItems: CatalogItem[] = (motionCat?.components ?? [])
-    .filter((comp) => !comp.slug.startsWith("illustration-"))
-    .map((comp) => toCatalogItem("motion", comp, "components"));
+  const componentsItems: CatalogItem[] = [
+    ...(motionCat?.components ?? [])
+      .filter((comp) => !comp.slug.startsWith("illustration-"))
+      .map((comp) => toCatalogItem("motion", comp, "components")),
+    ...(microCat?.components ?? []).map((comp) =>
+      toCatalogItem("micro-interactions", comp, "components"),
+    ),
+    ...(soundsCat?.components ?? []).map((comp) =>
+      toCatalogItem("sounds", comp, "components"),
+    ),
+  ];
 
   const agentBaseItems: CatalogItem[] = (agentsCat?.components ?? []).map((comp) =>
     toCatalogItem("agents", comp, "agents"),
@@ -324,7 +335,9 @@ function buildCatalogSections(): CatalogSection[] {
     else if (section === "templates") landingTemplateItems.push(item);
     else blocksItems.push(item);
   }
-
+  for (const comp of casinoCat?.components ?? []) {
+    blocksItems.push(toCatalogItem("casino", comp, "blocks"));
+  }
   const standaloneItems: CatalogItem[] = standaloneTemplates.map((template) => ({
     slug: template.slug,
     name: template.name,

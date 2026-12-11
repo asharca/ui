@@ -729,6 +729,276 @@ export const previews: Record<string, ComponentType> = {
   "blocks/calendar-team": dynamic(() =>
     import("./blocks/calendar-team.preview").then((m) => m.CalendarTeamPreview),
   ),
+  "motion/bookshelf": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "motion/dropdown-menu": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "motion/before-after-slider": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "motion/wave-reveal": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "motion/qr-code": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "agents/voice-note": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "agents/context-meter": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "blocks/flight-seat-map": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "blocks/swipe-deck": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "casino/crash": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "casino/mines": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "casino/plinko": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "casino/slide-game": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/like-button": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/bookmark-button": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/upvote-button": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/copy-button": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/text-morph": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/follow-button": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/star-rating": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/add-to-cart": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/delete-button": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/download-button": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/send-button": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/refresh-button": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/message-status": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/notification-bell": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/reaction-picker": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/share-button": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/mute-toggle": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/lock-toggle": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/poll-vote": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/status-icon": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/confetti": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/click-burst": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/clap-button": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/password-reveal": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/task-check": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/resend-button": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/pin-button": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "micro-interactions/back-to-top": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/sound-kit": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/tap-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/press-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/type-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/select-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/toggle-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/open-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/close-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/navigate-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/success-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/error-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/warning-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/notify-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/copy-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/delete-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/drop-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/tick-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/bell-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/bubble-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/burst-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/buzz-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/camera-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/check-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/chime-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/coin-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/collapse-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/connect-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/disconnect-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/dismiss-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/dock-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/expand-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/heart-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/lift-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/lock-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/ping-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/pop-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/receive-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/refresh-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/reveal-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/send-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/shutter-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/snap-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/star-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/swipe-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/switch-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/timer-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/trash-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/unlock-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
+  "sounds/whisper-sound": dynamic(() =>
+    import("./upstream-fallback.preview").then((m) => m.UpstreamComponentPreview),
+  ),
 };
 
 export function getPreview(category: string, slug: string) {
