@@ -1,0 +1,23 @@
+{
+  "name": "Orbit AI Teammates",
+  "publicReference": "ai-teammates-landing",
+  "requiredRootComponents": [
+    "tabs"
+  ],
+  "sourceRepository": "asharca/ui",
+  "serviceMode": "browser-local-demonstration",
+  "routes": [
+    "/",
+    "/bots/",
+    "/bots/outbound/",
+    "/bots/launch/",
+    "/bots/support/",
+    "/bots/growth/",
+    "/bots/onboarding/",
+    "/bots/finance/",
+    "/bots/travel/",
+    "/pricing/",
+    "/security/",
+    "/download/"
+  ]
+}

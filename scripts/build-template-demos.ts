@@ -28,6 +28,8 @@ export const STANDALONE_DEMO_SLUGS = [
   "forecast-community",
   "asset-workspace",
   "assistant-workspace",
+  "harbor-crm",
+  "orbit-teammates",
 ] as const;
 
 export async function buildTemplateDemos(

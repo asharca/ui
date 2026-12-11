@@ -3504,6 +3504,7 @@ export const webCatalogFamilies: WebCatalogFamily[] = [
       "description": "A host-driven three-stage checkout with explicit pricing rules, secure payment composition, pending/error states and confirmed receipts.",
       "file": "components/motion/checkout-pages.tsx",
       "examples": [
+        {"slug":"subscribe","name":"Subscribe checkout","description":"Holographic foil subscription checkout with pointer tilt, declined-card recovery into a saved-card picker, and a settled receipt.","file":"components/motion/subscribe-checkout.tsx","previewKey":"blocks/checkout-pages-subscribe","previewFile":"components/previews/blocks/checkout-pages-subscribe.preview.tsx","author":"asharca","badge":"new","launchedAt":"2026-12-11","installSlug":"checkout-pages-subscribe"},
         {
           "slug": "checkout-flow",
           "name": "Checkout flow",
@@ -3951,6 +3952,8 @@ export const webCatalogFamilies: WebCatalogFamily[] = [
       "description": "Separate host-backed booking and event-planning workflows, with explicit absolute instants and display time zones.",
       "file": "components/motion/calendar-workspaces.tsx",
       "examples": [
+        {"slug":"workspace","name":"Calendar workspace","description":"Full calendar workspace with day, week, month, and agenda views, drag to create/move/resize events, guest picker, and undo.","file":"components/motion/calendar-workspace.tsx","previewKey":"blocks/calendar-workspace","previewFile":"components/previews/blocks/calendar-workspace.preview.tsx","author":"asharca","badge":"new","launchedAt":"2026-12-11","installSlug":"calendar-workspace"},
+        {"slug":"team","name":"Team calendar","description":"Multi-column team schedule view with per-person lanes, cross-column event handoff, and guest availability.","file":"components/motion/team-calendar.tsx","previewKey":"blocks/calendar-team","previewFile":"components/previews/blocks/calendar-team.preview.tsx","author":"asharca","badge":"new","launchedAt":"2026-12-11","installSlug":"calendar-team"},
         {
           "slug": "appointment-booking",
           "name": "Appointment booking",
@@ -4891,6 +4894,7 @@ export const webCatalogFamilies: WebCatalogFamily[] = [
         "components/motion/operations-page-parts.tsx"
       ],
       "examples": [
+        {"slug":"store","name":"Store dashboard","description":"Complete ecommerce dashboard with period revenue comparisons, order fulfillment pipeline, channel breakdown, and low-stock one-click reorder.","file":"components/motion/store-dashboard.tsx","previewKey":"blocks/dashboards-store","previewFile":"components/previews/blocks/dashboards-store.preview.tsx","author":"asharca","badge":"new","launchedAt":"2026-12-11","installSlug":"dashboards-store"},
         {
           "slug": "finance",
           "name": "Finance",
@@ -7369,6 +7373,316 @@ export const webCatalogFamilies: WebCatalogFamily[] = [
       "badge": "new",
       "launchedAt": "2026-11-24"
     }
+  },
+  {
+    "publicSlug": "retention-cohorts",
+    "category": "blocks",
+    "entry": {
+      "slug": "retention-cohorts",
+      "name": "Retention Cohorts",
+      "description": "A weekly cohort retention grid with crosshair tooltips, keyboard navigation, and users and revenue views.",
+      "file": "components/motion/retention-cohorts.tsx",
+      "examples": [
+        {
+          "slug": "grid",
+          "name": "Cohort grid",
+          "description": "A weekly cohort retention grid with crosshair tooltips, keyboard navigation, and users and revenue views.",
+          "file": "components/motion/retention-cohorts.tsx",
+          "previewKey": "blocks/retention-cohorts-grid",
+          "previewFile": "components/previews/blocks/retention-cohorts.preview.tsx",
+          "author": "asharca",
+          "badge": "new",
+          "launchedAt": "2026-12-11",
+          "installSlug": "retention-cohorts"
+        }
+      ],
+      "author": "asharca",
+      "credit": {
+        "name": "Asharca",
+        "url": "https://github.com/asharca/ui"
+      },
+      "badge": "new",
+      "launchedAt": "2026-12-11"
+    }
+  },
+  {
+    "publicSlug": "user-journeys",
+    "category": "blocks",
+    "entry": {
+      "slug": "user-journeys",
+      "name": "User Journeys",
+      "description": "An animated sankey path analysis block tracing users from entry page to signup or drop-off across goals.",
+      "file": "components/motion/user-journeys.tsx",
+      "examples": [
+        {
+          "slug": "sankey",
+          "name": "Journey sankey",
+          "description": "An animated sankey path analysis block tracing users from entry page to signup or drop-off across goals.",
+          "file": "components/motion/user-journeys.tsx",
+          "previewKey": "blocks/user-journeys-sankey",
+          "previewFile": "components/previews/blocks/user-journeys.preview.tsx",
+          "author": "asharca",
+          "badge": "new",
+          "launchedAt": "2026-12-11",
+          "installSlug": "user-journeys"
+        }
+      ],
+      "author": "asharca",
+      "credit": {
+        "name": "Asharca",
+        "url": "https://github.com/asharca/ui"
+      },
+      "badge": "new",
+      "launchedAt": "2026-12-11"
+    }
+  },
+  {
+    "publicSlug": "experiment-results",
+    "category": "blocks",
+    "entry": {
+      "slug": "experiment-results",
+      "name": "Experiment Results",
+      "description": "An A/B test results card with confidence intervals, probability-to-beat-control meter, and ship-the-winner confirmation.",
+      "file": "components/motion/experiment-results.tsx",
+      "examples": [
+        {
+          "slug": "ab-test",
+          "name": "A/B test",
+          "description": "An A/B test results card with confidence intervals, probability-to-beat-control meter, and ship-the-winner confirmation.",
+          "file": "components/motion/experiment-results.tsx",
+          "previewKey": "blocks/experiment-results-ab-test",
+          "previewFile": "components/previews/blocks/experiment-results.preview.tsx",
+          "author": "asharca",
+          "badge": "new",
+          "launchedAt": "2026-12-11",
+          "installSlug": "experiment-results"
+        }
+      ],
+      "author": "asharca",
+      "credit": {
+        "name": "Asharca",
+        "url": "https://github.com/asharca/ui"
+      },
+      "badge": "new",
+      "launchedAt": "2026-12-11"
+    }
+  },
+  {
+    "publicSlug": "realtime-visitors",
+    "category": "blocks",
+    "entry": {
+      "slug": "realtime-visitors",
+      "name": "Realtime Visitors",
+      "description": "A live analytics panel with rolling visitor count, per-minute bars, dotted world map pings, and ranked active lists.",
+      "file": "components/motion/realtime-visitors.tsx",
+      "examples": [
+        {
+          "slug": "live",
+          "name": "Live visitors",
+          "description": "A live analytics panel with rolling visitor count, per-minute bars, dotted world map pings, and ranked active lists.",
+          "file": "components/motion/realtime-visitors.tsx",
+          "previewKey": "blocks/realtime-visitors-live",
+          "previewFile": "components/previews/blocks/realtime-visitors.preview.tsx",
+          "author": "asharca",
+          "badge": "new",
+          "launchedAt": "2026-12-11",
+          "installSlug": "realtime-visitors"
+        }
+      ],
+      "author": "asharca",
+      "credit": {
+        "name": "Asharca",
+        "url": "https://github.com/asharca/ui"
+      },
+      "badge": "new",
+      "launchedAt": "2026-12-11"
+    }
+  },
+  {
+    "publicSlug": "traffic-sources",
+    "category": "blocks",
+    "entry": {
+      "slug": "traffic-sources",
+      "name": "Traffic Sources",
+      "description": "An acquisition panel showing visitors by source, medium, or campaign with share bars, deltas, sparklines, and row details.",
+      "file": "components/motion/traffic-sources.tsx",
+      "examples": [
+        {
+          "slug": "list",
+          "name": "Source list",
+          "description": "An acquisition panel showing visitors by source, medium, or campaign with share bars, deltas, sparklines, and row details.",
+          "file": "components/motion/traffic-sources.tsx",
+          "previewKey": "blocks/traffic-sources-list",
+          "previewFile": "components/previews/blocks/traffic-sources.preview.tsx",
+          "author": "asharca",
+          "badge": "new",
+          "launchedAt": "2026-12-11",
+          "installSlug": "traffic-sources"
+        }
+      ],
+      "author": "asharca",
+      "credit": {
+        "name": "Asharca",
+        "url": "https://github.com/asharca/ui"
+      },
+      "badge": "new",
+      "launchedAt": "2026-12-11"
+    }
+  },
+  {
+    "publicSlug": "top-pages",
+    "category": "blocks",
+    "entry": {
+      "slug": "top-pages",
+      "name": "Top Pages",
+      "description": "A sortable top pages table with share bars, period toggles, row sparklines, search, and expandable daily trend details.",
+      "file": "components/motion/top-pages.tsx",
+      "examples": [
+        {
+          "slug": "table",
+          "name": "Pages table",
+          "description": "A sortable top pages table with share bars, period toggles, row sparklines, search, and expandable daily trend details.",
+          "file": "components/motion/top-pages.tsx",
+          "previewKey": "blocks/top-pages-table",
+          "previewFile": "components/previews/blocks/top-pages.preview.tsx",
+          "author": "asharca",
+          "badge": "new",
+          "launchedAt": "2026-12-11",
+          "installSlug": "top-pages"
+        }
+      ],
+      "author": "asharca",
+      "credit": {
+        "name": "Asharca",
+        "url": "https://github.com/asharca/ui"
+      },
+      "badge": "new",
+      "launchedAt": "2026-12-11"
+    }
+  },
+  {
+    "publicSlug": "mrr-movement",
+    "category": "blocks",
+    "entry": {
+      "slug": "mrr-movement",
+      "name": "MRR Movement",
+      "description": "A monthly MRR waterfall bridge chart explaining revenue movements with a filterable customer breakdown list.",
+      "file": "components/motion/mrr-movement.tsx",
+      "examples": [
+        {
+          "slug": "bridge",
+          "name": "MRR bridge",
+          "description": "A monthly MRR waterfall bridge chart explaining revenue movements with a filterable customer breakdown list.",
+          "file": "components/motion/mrr-movement.tsx",
+          "previewKey": "blocks/mrr-movement-bridge",
+          "previewFile": "components/previews/blocks/mrr-movement.preview.tsx",
+          "author": "asharca",
+          "badge": "new",
+          "launchedAt": "2026-12-11",
+          "installSlug": "mrr-movement"
+        }
+      ],
+      "author": "asharca",
+      "credit": {
+        "name": "Asharca",
+        "url": "https://github.com/asharca/ui"
+      },
+      "badge": "new",
+      "launchedAt": "2026-12-11"
+    }
+  },
+  {
+    "publicSlug": "date-range-compare",
+    "category": "blocks",
+    "entry": {
+      "slug": "date-range-compare",
+      "name": "Date Range Compare",
+      "description": "A dashboard date-range bar with presets, two-month range calendar, and compare switch driving animated KPI cards.",
+      "file": "components/motion/date-range-compare.tsx",
+      "examples": [
+        {
+          "slug": "kpis",
+          "name": "Range and KPIs",
+          "description": "A dashboard date-range bar with presets, two-month range calendar, and compare switch driving animated KPI cards.",
+          "file": "components/motion/date-range-compare.tsx",
+          "previewKey": "blocks/date-range-compare-kpis",
+          "previewFile": "components/previews/blocks/date-range-compare.preview.tsx",
+          "author": "asharca",
+          "badge": "new",
+          "launchedAt": "2026-12-11",
+          "installSlug": "date-range-compare"
+        }
+      ],
+      "author": "asharca",
+      "credit": {
+        "name": "Asharca",
+        "url": "https://github.com/asharca/ui"
+      },
+      "badge": "new",
+      "launchedAt": "2026-12-11"
+    }
+  },
+  {
+    "publicSlug": "segment-builder",
+    "category": "blocks",
+    "entry": {
+      "slug": "segment-builder",
+      "name": "Segment Builder",
+      "description": "An AND/OR audience builder with nested rule groups, saved presets, and a live estimate sidebar with trend and plan mix.",
+      "file": "components/motion/segment-builder.tsx",
+      "examples": [
+        {
+          "slug": "rules",
+          "name": "Segment rules",
+          "description": "An AND/OR audience builder with nested rule groups, saved presets, and a live estimate sidebar with trend and plan mix.",
+          "file": "components/motion/segment-builder.tsx",
+          "previewKey": "blocks/segment-builder-rules",
+          "previewFile": "components/previews/blocks/segment-builder.preview.tsx",
+          "author": "asharca",
+          "badge": "new",
+          "launchedAt": "2026-12-11",
+          "installSlug": "segment-builder"
+        }
+      ],
+      "author": "asharca",
+      "credit": {
+        "name": "Asharca",
+        "url": "https://github.com/asharca/ui"
+      },
+      "badge": "new",
+      "launchedAt": "2026-12-11"
+    }
+  },
+  {
+    "publicSlug": "anomaly-feed",
+    "category": "blocks",
+    "entry": {
+      "slug": "anomaly-feed",
+      "name": "Anomaly Feed",
+      "description": "An alerts feed flagging metrics drifting from forecast with band charts, snooze and resolve undo, and an investigate dialog.",
+      "file": "components/motion/anomaly-feed.tsx",
+      "examples": [
+        {
+          "slug": "alerts",
+          "name": "Anomaly alerts",
+          "description": "An alerts feed flagging metrics drifting from forecast with band charts, snooze and resolve undo, and an investigate dialog.",
+          "file": "components/motion/anomaly-feed.tsx",
+          "previewKey": "blocks/anomaly-feed-alerts",
+          "previewFile": "components/previews/blocks/anomaly-feed.preview.tsx",
+          "author": "asharca",
+          "badge": "new",
+          "launchedAt": "2026-12-11",
+          "installSlug": "anomaly-feed"
+        }
+      ],
+      "author": "asharca",
+      "credit": {
+        "name": "Asharca",
+        "url": "https://github.com/asharca/ui"
+      },
+      "badge": "new",
+      "launchedAt": "2026-12-11"
+    }
   }
 ];
 
@@ -7637,7 +7951,7 @@ export const webCatalogDates: Record<string, { publishedAt: string; updatedAt: s
   },
   "blocks/checkout-pages": {
     "publishedAt": "2026-11-04",
-    "updatedAt": "2026-11-06"
+    "updatedAt": "2026-12-11"
   },
   "blocks/settings-pages": {
     "publishedAt": "2026-11-04",
@@ -7681,7 +7995,7 @@ export const webCatalogDates: Record<string, { publishedAt: string; updatedAt: s
   },
   "blocks/calendar": {
     "publishedAt": "2026-11-04",
-    "updatedAt": "2026-11-06"
+    "updatedAt": "2026-12-11"
   },
   "motion/animated-sidebar": {
     "publishedAt": "2026-07-29",
@@ -7773,7 +8087,7 @@ export const webCatalogDates: Record<string, { publishedAt: string; updatedAt: s
   },
   "blocks/dashboards": {
     "publishedAt": "2026-11-04",
-    "updatedAt": "2026-12-09"
+    "updatedAt": "2026-12-11"
   },
   "blocks/crypto-agent": {
     "publishedAt": "2026-11-04",
@@ -7894,5 +8208,45 @@ export const webCatalogDates: Record<string, { publishedAt: string; updatedAt: s
   "blocks/comparison": {
     "publishedAt": "2026-11-04",
     "updatedAt": "2026-11-06"
+  },
+  "blocks/retention-cohorts": {
+    "publishedAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
+  },
+  "blocks/user-journeys": {
+    "publishedAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
+  },
+  "blocks/experiment-results": {
+    "publishedAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
+  },
+  "blocks/realtime-visitors": {
+    "publishedAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
+  },
+  "blocks/traffic-sources": {
+    "publishedAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
+  },
+  "blocks/top-pages": {
+    "publishedAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
+  },
+  "blocks/mrr-movement": {
+    "publishedAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
+  },
+  "blocks/date-range-compare": {
+    "publishedAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
+  },
+  "blocks/segment-builder": {
+    "publishedAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
+  },
+  "blocks/anomaly-feed": {
+    "publishedAt": "2026-12-11",
+    "updatedAt": "2026-12-11"
   }
 };

@@ -26,6 +26,7 @@
         "tailwind-merge": "^3.6.0",
         "tracwell": "0.4.0",
         "typescript": "^5.7.3",
+        "uqr": "^0.1.3",
       },
       "devDependencies": {
         "@biomejs/biome": "^2.4.16",
@@ -118,6 +119,50 @@
         "typescript": "^5.7.3",
       },
     },
+    "templates/harbor-crm": {
+      "name": "@asharca/harbor-crm-template",
+      "version": "1.0.0",
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.16.0",
+        "motion": "^12",
+        "next": "16.3.8",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0",
+        "tailwind-merge": "^3.6.0",
+      },
+      "devDependencies": {
+        "@tailwindcss/postcss": "^4.0.0",
+        "@types/node": "^22.10.5",
+        "@types/react": "^19.0.7",
+        "@types/react-dom": "^19.0.3",
+        "postcss": "^8.5.1",
+        "tailwindcss": "^4.0.0",
+        "typescript": "^5.7.3",
+      },
+    },
+    "templates/orbit-teammates": {
+      "name": "@asharca/orbit-teammates-template",
+      "version": "1.0.0",
+      "dependencies": {
+        "clsx": "^2.1.1",
+        "lucide-react": "^1.16.0",
+        "motion": "^12",
+        "next": "16.3.8",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0",
+        "tailwind-merge": "^3.6.0",
+      },
+      "devDependencies": {
+        "@tailwindcss/postcss": "^4.0.0",
+        "@types/node": "^22.10.5",
+        "@types/react": "^19.0.7",
+        "@types/react-dom": "^19.0.3",
+        "postcss": "^8.5.1",
+        "tailwindcss": "^4.0.0",
+        "typescript": "^5.7.3",
+      },
+    },
     "templates/workflow-studio": {
       "name": "@asharca/workflow-studio-template",
       "version": "1.0.0",
@@ -150,6 +195,10 @@
     "@asharca/assistant-workspace-template": ["@asharca/assistant-workspace-template@workspace:templates/assistant-workspace"],
 
     "@asharca/forecast-community-template": ["@asharca/forecast-community-template@workspace:templates/forecast-community"],
+
+    "@asharca/harbor-crm-template": ["@asharca/harbor-crm-template@workspace:templates/harbor-crm"],
+
+    "@asharca/orbit-teammates-template": ["@asharca/orbit-teammates-template@workspace:templates/orbit-teammates"],
 
     "@asharca/workflow-studio-template": ["@asharca/workflow-studio-template@workspace:templates/workflow-studio"],
 
@@ -1242,6 +1291,8 @@
     "unist-util-visit-parents": ["unist-util-visit-parents@6.0.2", "", { "dependencies": { "@types/unist": "^3.0.0", "unist-util-is": "^6.0.0" } }, "sha512-goh1s1TBrqSqukSc8wrjwWhL0hiJxgA8m4kFxGlQ+8FYQ3C/m11FcTs4YYem7V664AhHVvgoQLk890Ssdsr2IQ=="],
 
     "unpipe": ["unpipe@1.0.0", "", {}, "sha512-pjy2bYhSsufwWlKwPc+l3cN7+wuJlK6uz0YdJEOlQDbl6jo/YlPi4mb8agUkVC8BF7V8NuzeyPNqRksA3hztKQ=="],
+
+    "uqr": ["uqr@0.1.3", "", {}, "sha512-0rjE8iEJe4YmT9TOhwsZtqCMRLc5DXZUI2UEYUUg63ikBkqqE5EYWaI0etFe/5KUcmcYwLih2RND1kq+hrUJXA=="],
 
     "urlpattern-polyfill": ["urlpattern-polyfill@10.1.0", "", {}, "sha512-IGjKp/o0NL3Bso1PymYURCJxMPNAf/ILOpendP9f5B6e1rTJgdgiOvgfoT8VxCAdY+Wisb9uhGaJJf3yZ2V9nw=="],
 

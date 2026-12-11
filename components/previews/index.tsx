@@ -657,6 +657,78 @@ export const previews: Record<string, ComponentType> = {
       (m) => m.AssistantWorkspaceTemplatePreview,
     ),
   ),
+  "blocks/retention-cohorts": dynamic(() =>
+    import("./blocks/retention-cohorts.preview").then((m) => m.RetentionCohortsPreview),
+  ),
+  "blocks/user-journeys": dynamic(() =>
+    import("./blocks/user-journeys.preview").then((m) => m.UserJourneysPreview),
+  ),
+  "blocks/experiment-results": dynamic(() =>
+    import("./blocks/experiment-results.preview").then((m) => m.ExperimentResultsPreview),
+  ),
+  "blocks/realtime-visitors": dynamic(() =>
+    import("./blocks/realtime-visitors.preview").then((m) => m.RealtimeVisitorsPreview),
+  ),
+  "blocks/traffic-sources": dynamic(() =>
+    import("./blocks/traffic-sources.preview").then((m) => m.TrafficSourcesPreview),
+  ),
+  "blocks/top-pages": dynamic(() =>
+    import("./blocks/top-pages.preview").then((m) => m.TopPagesPreview),
+  ),
+  "blocks/mrr-movement": dynamic(() =>
+    import("./blocks/mrr-movement.preview").then((m) => m.MrrMovementPreview),
+  ),
+  "blocks/date-range-compare": dynamic(() =>
+    import("./blocks/date-range-compare.preview").then((m) => m.DateRangeComparePreview),
+  ),
+  "blocks/segment-builder": dynamic(() =>
+    import("./blocks/segment-builder.preview").then((m) => m.SegmentBuilderPreview),
+  ),
+  "blocks/anomaly-feed": dynamic(() =>
+    import("./blocks/anomaly-feed.preview").then((m) => m.AnomalyFeedPreview),
+  ),
+  "blocks/retention-cohorts-grid": dynamic(() =>
+    import("./blocks/retention-cohorts.preview").then((m) => m.RetentionCohortsPreview),
+  ),
+  "blocks/user-journeys-sankey": dynamic(() =>
+    import("./blocks/user-journeys.preview").then((m) => m.UserJourneysPreview),
+  ),
+  "blocks/experiment-results-ab-test": dynamic(() =>
+    import("./blocks/experiment-results.preview").then((m) => m.ExperimentResultsPreview),
+  ),
+  "blocks/realtime-visitors-live": dynamic(() =>
+    import("./blocks/realtime-visitors.preview").then((m) => m.RealtimeVisitorsPreview),
+  ),
+  "blocks/traffic-sources-list": dynamic(() =>
+    import("./blocks/traffic-sources.preview").then((m) => m.TrafficSourcesPreview),
+  ),
+  "blocks/top-pages-table": dynamic(() =>
+    import("./blocks/top-pages.preview").then((m) => m.TopPagesPreview),
+  ),
+  "blocks/mrr-movement-bridge": dynamic(() =>
+    import("./blocks/mrr-movement.preview").then((m) => m.MrrMovementPreview),
+  ),
+  "blocks/date-range-compare-kpis": dynamic(() =>
+    import("./blocks/date-range-compare.preview").then((m) => m.DateRangeComparePreview),
+  ),
+  "blocks/segment-builder-rules": dynamic(() =>
+    import("./blocks/segment-builder.preview").then((m) => m.SegmentBuilderPreview),
+  ),
+  "blocks/anomaly-feed-alerts": dynamic(() =>
+    import("./blocks/anomaly-feed.preview").then((m) => m.AnomalyFeedPreview),
+  ),
+  "blocks/checkout-pages-subscribe": dynamic(() =>
+    import("./blocks/checkout-pages-subscribe.preview").then((m) => m.CheckoutPagesSubscribePreview),
+  ),
+  "blocks/dashboards-store": dynamic(() =>
+    import("./blocks/dashboards-store.preview").then((m) => m.DashboardsStorePreview),
+  ),
+  "blocks/calendar-workspace": dynamic(() =>
+    import("./blocks/calendar-workspace.preview").then((m) => m.CalendarWorkspacePreview),
+  ),
+  "blocks/calendar-team": dynamic(() =>
+    import("./blocks/calendar-team.preview").then((m) => m.CalendarTeamPreview),
+  ),
 };
 
 export function getPreview(category: string, slug: string) {

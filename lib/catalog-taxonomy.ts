@@ -139,6 +139,8 @@ const STANDALONE_TEMPLATE_PREVIEWS: Record<string, string> = {
   "forecast-community": "templates/forecast-community",
   "asset-workspace": "templates/asset-workspace",
   "assistant-workspace": "templates/assistant-workspace",
+  "harbor-crm": "templates/harbor-crm",
+  "orbit-teammates": "templates/orbit-teammates",
 };
 
 const COMPACT_BLOCK_SLUGS = new Set([
