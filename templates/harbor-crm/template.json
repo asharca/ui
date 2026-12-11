@@ -1,0 +1,17 @@
+{
+  "name": "Harbor AI CRM",
+  "publicReference": "harbor-crm",
+  "requiredRootComponents": [],
+  "sourceRepository": "asharca/ui",
+  "serviceMode": "browser-local-demonstration",
+  "routes": [
+    "/",
+    "/deals/",
+    "/contacts/",
+    "/companies/",
+    "/inbox/",
+    "/reports/",
+    "/settings/",
+    "/login/"
+  ]
+}

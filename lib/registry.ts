@@ -67,6 +67,46 @@ export const registry: CategoryEntry[] = withWebCatalog([
       "Free, open-source animated React components built with Motion and Tailwind CSS, available as copy-paste source through the shadcn registry.",
     components: [
       {
+        "slug": "bookshelf",
+        "name": "Bookshelf",
+        "description": "A shelf of book spines. Click one and it slides out and turns in 3D to show its cover while the others make room. Arrow keys browse, Escape puts it back, and reduced motion swaps the turn for a fade.",
+        "file": "components/motion/bookshelf.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "dropdown-menu",
+        "name": "Dropdown Menu",
+        "description": "Composable dropdown menu that opens from its trigger, with a gliding highlight, submenus that stay open on a diagonal path, checkbox and radio items, shortcuts and full keyboard support.",
+        "file": "components/motion/dropdown-menu.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "before-after-slider",
+        "name": "Before After Slider",
+        "description": "Compare two images with a draggable divider. Drag or click anywhere on the frame, use the arrow keys, and keep vertical page scroll on touch.",
+        "file": "components/motion/before-after-slider.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "wave-reveal",
+        "name": "Wave Reveal",
+        "description": "Carries one screen into the next with a colourful wave: the card pulls toward the pressed button, a wave leaves from it and bends the screen as it passes, and its colour lingers on the edges. Vertical, horizontal or center.",
+        "file": "components/motion/wave-reveal.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "qr-code",
+        "name": "QR Code",
+        "description": "A rounded-dot QR code on canvas that builds itself piece by piece. Dots and finder eyes fly in on curved paths, pop in behind a spreading ring, drop in behind a bar sweeping down, or rise as smoke and condense into place. Hiding plays the build backwards, and a press mid-build turns it around in place.",
+        "file": "components/motion/qr-code.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
         slug: "timeline",
         name: "Timeline",
         description:
@@ -1413,6 +1453,22 @@ export const registry: CategoryEntry[] = withWebCatalog([
       "Animated React components for agent reasoning, progress, tool activity, and conversational AI interfaces.",
     components: [
       {
+        "slug": "voice-note",
+        "name": "Voice Note",
+        "description": "A mic button that opens into a recording bar with a timer, a live waveform, discard and send. The bar springs out of the mic's circle to both sides, folds back into it on send, and the app owns the recording.",
+        "file": "components/agents/voice-note.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "context-meter",
+        "name": "Context Meter",
+        "description": "A pill with a ring that shows how much of a model's context window a chat uses. The pill itself morphs into a breakdown by segment with what is left, turns to warning and danger colors near the limit, and offers a Compact action. The app counts the tokens.",
+        "file": "components/agents/context-meter.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
         slug: "voice-orb",
         name: "Voice Orb",
         description: "Breathing liquid voice visualization with flowing highlights, custom pigments and a soft, voice-reactive silhouette. Accepts a normalized level, MotionValue or caller-owned audio analyser, pauses offscreen and supports reduced motion.",
@@ -1940,6 +1996,22 @@ export const registry: CategoryEntry[] = withWebCatalog([
       "Product-ready animated React UI blocks built with Motion and Tailwind CSS, available as customizable copy-paste source.",
     components: [
       {
+        "slug": "flight-seat-map",
+        "name": "Flight Seat Map",
+        "description": "3D aircraft cabin for picking seats on a booking: the floor tips away like a view down the aisle, every seat stands with a seatback, headrest, screen and tray, and taken seats show heads over the seatbacks. Rows, aisles, exit rows and skipped rows come from a layout prop, and a passenger's head pops up over the seat they pick while it reclines. Arrow keys move across the grid, and a summary totals the seat prices.",
+        "file": "components/motion/flight-seat-map.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "swipe-deck",
+        "name": "Swipe Deck",
+        "description": "A stack of cards to swipe left or right, like a dating or discovery app. The top card follows the pointer and tilts from where it was grabbed, with Like and Pass stamps fading in; past the threshold or on a fast flick it flies off with the release speed, while the cards behind lean forward and settle into place. Undo brings the last card back in from the side it left, and pass, undo and like buttons do the same from the keyboard.",
+        "file": "components/motion/swipe-deck.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
         slug: "workspace-sidebar",
         name: "Workspace Sidebar",
         description: "An inset workspace on beUI: shared chrome, a collapsible sidebar and a content surface with header and footer slots.",
@@ -2434,6 +2506,675 @@ export const registry: CategoryEntry[] = withWebCatalog([
             previewFile: "components/previews/blocks/not-found-terminal.preview.tsx",
           },
         ],
+      },
+    ],
+  },
+  {
+    slug: "casino",
+    name: "Casino",
+    description: "Animated probability and arcade game components built with Motion and Web Audio.",
+    components: [
+      {
+        "slug": "crash",
+        "name": "Crash Plane",
+        "description": "A paper plane flies the multiplier up a curve through a speed field; a parachute opens where you cash out, and a crash tumbles the plane out of the sky.",
+        "file": "components/motion/crash.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "mines",
+        "name": "Mines",
+        "description": "A mines board: pick tiles to find gems, each one raising the multiplier, and cash out before you hit a mine. Each gem you find is numbered in pick order, an odds ring shows the chance the next pick is safe, and the round's end reveals every tile in a ripple from your last pick before a ticket-stub result card rises with the outcome, stats and a miniature of your run. Distinct synthesized sounds for gems, streaks, mines and cash outs; keyboard playable, reduced-motion safe.",
+        "file": "components/motion/mines.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "plinko",
+        "name": "Plinko",
+        "description": "A Plinko board where balls drop through rows of pegs, bounce left or right off each one and land in a slot. Pegs flash when hit, the slot pulses on landing, several balls can fall at once, and reduced motion lands a ball instantly.",
+        "file": "components/motion/plinko.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "slide-game",
+        "name": "Slide",
+        "description": "A slide game: set a bet and a target, then a reel of colour-coded multiplier cards races past two tabs at the center of the stage, turning in 3D as they pass, slows through the last few and clicks the round's result into place between them. Cards that would beat your target carry a pip, the tabs turn primary on a win and red on a miss, and recent rounds collect in a history strip. Server-decided results, optional tick and win sounds, reduced-motion safe.",
+        "file": "components/motion/slide-game.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+    ],
+  },
+  {
+    slug: "micro-interactions",
+    name: "Micro Interactions",
+    description: "Small tactile animated controls for likes, saves, status changes, copy feedback and bursts.",
+    components: [
+      {
+        "slug": "like-button",
+        "name": "Like Button",
+        "description": "A heart toggle that pops, throws a ring of sparks and rolls its count up when liked, and drains back quietly when unliked.",
+        "file": "components/motion/like-button.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "bookmark-button",
+        "name": "Bookmark Button",
+        "description": "A save toggle that drops a filled ribbon into the bookmark from above, cuts a check into it and morphs the label to Saved.",
+        "file": "components/motion/bookmark-button.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "upvote-button",
+        "name": "Upvote Button",
+        "description": "A vote toggle that fills with colour from the bottom as the arrow shoots out the top, a +1 floats away and the count rolls up.",
+        "file": "components/motion/upvote-button.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "copy-button",
+        "name": "Copy Button",
+        "description": "Copies text and confirms it: the pill tints, the icon blurs into a check that draws its stroke, and Copy morphs letter by letter into Copied.",
+        "file": "components/motion/copy-button.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "text-morph",
+        "name": "Text Morph",
+        "description": "Text that morphs between strings: shared letters glide into place while new ones spring up one by one and old ones drop away. For button states.",
+        "file": "components/motion/text-morph.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "follow-button",
+        "name": "Follow Button",
+        "description": "Follow in three beats: the pill closes into a circle with a spinner, a check draws itself in, then it opens into Following.",
+        "file": "components/motion/follow-button.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "star-rating",
+        "name": "Star Rating",
+        "description": "A star rating where a new score waves down the row: stars hop and fill in turn, the chosen one pops with sparks, and lowering it drains back.",
+        "file": "components/motion/star-rating.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "add-to-cart",
+        "name": "Add to Cart",
+        "description": "An add to cart button that morphs into a quantity stepper: the pill resizes, minus and plus open out from the centre, and the count rolls.",
+        "file": "components/motion/add-to-cart.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "delete-button",
+        "name": "Delete Button",
+        "description": "A bin button that opens into a cross and a tick to confirm, then a spinner while it deletes, then a drawn check with Deleted.",
+        "file": "components/motion/delete-button.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "download-button",
+        "name": "Download Button",
+        "description": "A download where the whole button is the progress bar: colour sweeps across with drifting stripes, the label turns white as the fill passes, then it folds into a round check badge.",
+        "file": "components/motion/download-button.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "send-button",
+        "name": "Send Button",
+        "description": "A send you can watch go: the paper plane winds up and takes off with a contrail, dots bounce while it sends, a check pops in, and the plane loops back.",
+        "file": "components/motion/send-button.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "refresh-button",
+        "name": "Refresh Button",
+        "description": "Arrows that wind back, spin up into a breathing spinner arc, then coast to land upright and hand over to a check as Refresh morphs to Updated.",
+        "file": "components/motion/refresh-button.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "message-status",
+        "name": "Message Status",
+        "description": "Delivery badges for chat: a progress ring closes into a check badge, a second badge slides out from behind it, and both fill blue when read.",
+        "file": "components/motion/message-status.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "notification-bell",
+        "name": "Notification Bell",
+        "description": "A bell that swings from its top with ring waves and a lagging clapper; the badge pops from its shoulder, bumps on each new count, and tucks back in when read.",
+        "file": "components/motion/notification-bell.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "reaction-picker",
+        "name": "Reaction Picker",
+        "description": "A reaction button whose tray grows out of it in colour; the one you pick arcs onto the button, which catches it with a burst as the count rolls.",
+        "file": "components/motion/reaction-picker.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "share-button",
+        "name": "Share Button",
+        "description": "A round share button that fans its actions out on an arc, names each on hover, and turns the chosen one into a check. You decide what each action does.",
+        "file": "components/motion/share-button.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "mute-toggle",
+        "name": "Mute Toggle",
+        "description": "A speaker that recoils as its waves fold back in and a slash cuts through it, then pumps the waves back out with a ripple on unmute.",
+        "file": "components/motion/mute-toggle.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "lock-toggle",
+        "name": "Lock Toggle",
+        "description": "A padlock whose shackle drops home with a knock as the body fills solid and the key turns, then pops up and swings open on unlock.",
+        "file": "components/motion/lock-toggle.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "poll-vote",
+        "name": "Poll Vote",
+        "description": "A one-tap poll: your ring fills with a check, your bar leads a wave of bars to their shares, and the percentages and vote total count up.",
+        "file": "components/motion/poll-vote.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "status-icon",
+        "name": "Status Icon",
+        "description": "One status icon that morphs instead of swapping: a breathing arc spins while syncing, then sweeps on to close the ring, which fills green, amber or red as a white check, exclamation or cross draws in.",
+        "file": "components/motion/status-icon.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "confetti",
+        "name": "Confetti",
+        "description": "Confetti for success moments, called like a toast: confetti() from any handler throws a burst from a button or a point, on one canvas that exists only while pieces fall.",
+        "file": "components/motion/confetti.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "click-burst",
+        "name": "Click Burst",
+        "description": "Wrap any clickable element and each click throws a small burst of stars and dots from the point you click: a moment of delight on a check, a like or a save.",
+        "file": "components/motion/click-burst.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "clap-button",
+        "name": "Clap Button",
+        "description": "A clap button with a count: each tap smacks the hands together, fans out a small burst of lines and kicks a springy +N streak bubble while the total rolls up; holding claps at a steady rate, and at the cap the hands shake instead.",
+        "file": "components/motion/clap-button.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "password-reveal",
+        "name": "Password Reveal",
+        "description": "A password input whose eye morphs shut with lashes and springs back open, while each masked dot bursts and its letter bounces in left to right, then squashes back into a dot right to left on hide.",
+        "file": "components/motion/password-reveal.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "task-check",
+        "name": "Task Check",
+        "description": "A to-do row whose round box pops full with a bouncy check and a ripple, then a wavy pen stroke strikes through the task text and springs straight as it dims, retracting faster on undo.",
+        "file": "components/motion/task-check.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "resend-button",
+        "name": "Resend Button",
+        "description": "A resend code button that is its own timer: a primary tint charges across the pill as the seconds roll down, then it turns solid with a spinning arrow, sends, and pops a check with Code sent.",
+        "file": "components/motion/resend-button.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "pin-button",
+        "name": "Pin Button",
+        "description": "A pin toggle: pinning lifts and leans the pin, then drops it into place with a bounce while a shadow grows under the tip, a ring pulses where it lands and the head fills; unpinning pops it up and back to the outline, faster.",
+        "file": "components/motion/pin-button.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "back-to-top",
+        "name": "Back To Top",
+        "description": "A round back to top button whose ring fills as you scroll; it springs in past a threshold, its arrow turns primary at the end, and on press the arrow launches up and out as the page scrolls smoothly to the top.",
+        "file": "components/motion/back-to-top.tsx",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+    ],
+  },
+  {
+    slug: "sounds",
+    name: "Sounds",
+    description: "Synthesized Web Audio interface sounds and SoundProvider for tactile UI feedback.",
+    components: [
+      {
+        "slug": "sound-kit",
+        "name": "Sound Kit",
+        "description": "Every beUI sound in one install, with the useSound hook and SoundProvider for app-wide volume and mute.",
+        "file": "lib/sounds/index.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "tap-sound",
+        "name": "Tap Sound",
+        "description": "A fingertip on glass: a crisp contact, a small glass ring and a soft knock, for taps and plain clicks.",
+        "file": "lib/sounds/tap.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "press-sound",
+        "name": "Press Sound",
+        "description": "A physical button: a switch click over a soft thump and a little casing ring, for buttons.",
+        "file": "lib/sounds/press.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "type-sound",
+        "name": "Type Sound",
+        "description": "A keystroke with a click, a spring and a soft thock, at a little random pitch, for text fields, search and chat inputs.",
+        "file": "lib/sounds/type.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "select-sound",
+        "name": "Select Sound",
+        "description": "A crisp detent, like a dial clicking into a notch, for tabs, segmented controls and menu choices.",
+        "file": "lib/sounds/select.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "toggle-sound",
+        "name": "Toggle Sound",
+        "description": "A two-stage snap like a real switch, rising for on and falling for off, for switches and checkboxes.",
+        "file": "lib/sounds/toggle.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "open-sound",
+        "name": "Open Sound",
+        "description": "A soft rising whoosh that lands with a light glass touch, for menus, popovers and dialogs opening.",
+        "file": "lib/sounds/open.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "close-sound",
+        "name": "Close Sound",
+        "description": "A falling whoosh a little quicker than open, settling with a soft tap, for things closing.",
+        "file": "lib/sounds/close.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "navigate-sound",
+        "name": "Navigate Sound",
+        "description": "A quick airy slide, like a page passing under a hand, for moving between pages, steps or slides.",
+        "file": "lib/sounds/navigate.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "success-sound",
+        "name": "Success Sound",
+        "description": "Two soft mallet notes on a wooden bar, rising a fifth, for a saved or completed action.",
+        "file": "lib/sounds/success.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "error-sound",
+        "name": "Error Sound",
+        "description": "Two dull wooden knocks falling, each with a soft beat, for a failed action.",
+        "file": "lib/sounds/error.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "warning-sound",
+        "name": "Warning Sound",
+        "description": "Two even taps on a small glass block, for a heads-up that needs a look.",
+        "file": "lib/sounds/warning.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "notify-sound",
+        "name": "Notify Sound",
+        "description": "A single small struck bell with a slow shimmer, for a new message or toast.",
+        "file": "lib/sounds/notify.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "copy-sound",
+        "name": "Copy Sound",
+        "description": "Two quick rising glass ticks, for copying to the clipboard.",
+        "file": "lib/sounds/copy.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "delete-sound",
+        "name": "Delete Sound",
+        "description": "A short paper crumple that drops away, for removing or trashing an item.",
+        "file": "lib/sounds/delete.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "drop-sound",
+        "name": "Drop Sound",
+        "description": "A soft thud with a small bounce, for dropping a dragged item into place.",
+        "file": "lib/sounds/drop.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "tick-sound",
+        "name": "Tick Sound",
+        "description": "A tiny dry metal tick, for counters, sliders, pickers and loading steps.",
+        "file": "lib/sounds/tick.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "bell-sound",
+        "name": "Bell Sound",
+        "description": "A resonant brass bell chime with rich natural partials, for alarms, timers and reminders.",
+        "file": "lib/sounds/bell.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "bubble-sound",
+        "name": "Bubble Sound",
+        "description": "A rounded liquid droplet pop, for incoming chat bubbles, reactions and comments.",
+        "file": "lib/sounds/bubble.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "burst-sound",
+        "name": "Burst Sound",
+        "description": "A celebratory triple-pop sparkle, for rewards, confetti celebrations and level-ups.",
+        "file": "lib/sounds/burst.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "buzz-sound",
+        "name": "Buzz Sound",
+        "description": "A short low haptic buzz, for rejected input, validation errors or boundary collisions.",
+        "file": "lib/sounds/buzz.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "camera-sound",
+        "name": "Camera Sound",
+        "description": "A two-stroke mechanical shutter click: an initial mirror-flip click and a second curtain strike.",
+        "file": "lib/sounds/camera.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "check-sound",
+        "name": "Check Sound",
+        "description": "A crisp tactile stroke and warm upward acoustic knock, for checking off a task.",
+        "file": "lib/sounds/check.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "chime-sound",
+        "name": "Chime Sound",
+        "description": "A three-note ascending arpeggio on tuned bells, for milestones and completions.",
+        "file": "lib/sounds/chime.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "coin-sound",
+        "name": "Coin Sound",
+        "description": "A bright metallic coin chime with a high contact ping and long ringing overtone.",
+        "file": "lib/sounds/coin.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "collapse-sound",
+        "name": "Collapse Sound",
+        "description": "An inward folding tone settling into a soft tap, for collapsing panels and closing drawers.",
+        "file": "lib/sounds/collapse.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "connect-sound",
+        "name": "Connect Sound",
+        "description": "A positive two-step connection chord, for connecting integrations, wallets and devices.",
+        "file": "lib/sounds/connect.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "disconnect-sound",
+        "name": "Disconnect Sound",
+        "description": "A gentle downward release pop, for unlinking accounts or disconnecting devices.",
+        "file": "lib/sounds/disconnect.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "dismiss-sound",
+        "name": "Dismiss Sound",
+        "description": "A quick airy flick that drops away, for dismissing toasts and notifications.",
+        "file": "lib/sounds/dismiss.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "dock-sound",
+        "name": "Dock Sound",
+        "description": "A cushioned magnetic dock thump, for pinning side panels and minimizing windows.",
+        "file": "lib/sounds/dock.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "expand-sound",
+        "name": "Expand Sound",
+        "description": "A gentle blooming whoosh opening outward, for expanding accordions, cards and sheets.",
+        "file": "lib/sounds/expand.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "heart-sound",
+        "name": "Heart Sound",
+        "description": "A warm two-beat acoustic pulse, for likes, favorites and bookmark interactions.",
+        "file": "lib/sounds/heart.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "lift-sound",
+        "name": "Lift Sound",
+        "description": "A soft lift click with rising resonance, for picking up or starting to drag an item.",
+        "file": "lib/sounds/lift.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "lock-sound",
+        "name": "Lock Sound",
+        "description": "A solid mechanical latch engaging with a tumbler click and deep lock body thump.",
+        "file": "lib/sounds/lock.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "ping-sound",
+        "name": "Ping Sound",
+        "description": "A pure high crystalline bell ring, for mentions, badges and live activity alerts.",
+        "file": "lib/sounds/ping.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "pop-sound",
+        "name": "Pop Sound",
+        "description": "A rounded bubbly pop sweeping quickly upward, for chips, badges and notifications.",
+        "file": "lib/sounds/pop.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "receive-sound",
+        "name": "Receive Sound",
+        "description": "Two soft descending mallet notes, for incoming chat messages and replies.",
+        "file": "lib/sounds/receive.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "refresh-sound",
+        "name": "Refresh Sound",
+        "description": "A springy upward swirl with a soft release chime, for pull-to-refresh and feed updates.",
+        "file": "lib/sounds/refresh.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "reveal-sound",
+        "name": "Reveal Sound",
+        "description": "A soft upward glass flourish, for revealing hidden content, passwords and secret keys.",
+        "file": "lib/sounds/reveal.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "send-sound",
+        "name": "Send Sound",
+        "description": "An upward airy whoosh with a clean release tap, for sending messages and emails.",
+        "file": "lib/sounds/send.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "shutter-sound",
+        "name": "Shutter Sound",
+        "description": "A rapid mechanical aperture leaf snap with metallic body ring, for camera snapshots.",
+        "file": "lib/sounds/shutter.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "snap-sound",
+        "name": "Snap Sound",
+        "description": "A sharp mechanical latch click, for magnets, grid snapping and docking into place.",
+        "file": "lib/sounds/snap.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "star-sound",
+        "name": "Star Sound",
+        "description": "A bright crystalline sparkle chime, for starring repositories and bookmarks.",
+        "file": "lib/sounds/star.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "swipe-sound",
+        "name": "Swipe Sound",
+        "description": "An airy whoosh with subtle friction contact, for gesture swipes, carousels and page turns.",
+        "file": "lib/sounds/swipe.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "switch-sound",
+        "name": "Switch Sound",
+        "description": "A tactile hardware rocker switch with a double micro-click, for toggle switches.",
+        "file": "lib/sounds/switch.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "timer-sound",
+        "name": "Timer Sound",
+        "description": "A dry hollow woodblock pulse, for countdown timers, metronomes and turn-counters.",
+        "file": "lib/sounds/timer.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "trash-sound",
+        "name": "Trash Sound",
+        "description": "A hollow wooden-metallic drop with a short textured rustle, for discarding an item.",
+        "file": "lib/sounds/trash.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "unlock-sound",
+        "name": "Unlock Sound",
+        "description": "Two quick rising metal clicks, like a mechanical tumbler releasing, for unlocking.",
+        "file": "lib/sounds/unlock.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
+      },
+      {
+        "slug": "whisper-sound",
+        "name": "Whisper Sound",
+        "description": "An ultra-soft acoustic puff, for subtle hover hints, tooltips and micro-badges.",
+        "file": "lib/sounds/whisper.ts",
+        "badge": "new",
+        "launchedAt": "2026-12-09"
       },
     ],
   },

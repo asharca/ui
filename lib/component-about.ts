@@ -3418,6 +3418,726 @@ export const componentAbout: Partial<Record<string, ComponentAbout>> = {
       },
     ],
   },
+  "bookshelf": {
+    overview: "A shelf of book spines. Click one and it slides out and turns in 3D to show its cover while the others make room. Arrow keys browse, Escape puts it back, and reduced motion swaps the turn for a fade.",
+    useWhen: [
+      "You need Bookshelf with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "dropdown-menu": {
+    overview: "Composable dropdown menu that opens from its trigger, with a gliding highlight, submenus that stay open on a diagonal path, checkbox and radio items, shortcuts and full keyboard support.",
+    useWhen: [
+      "You need Dropdown Menu with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "before-after-slider": {
+    overview: "Compare two images with a draggable divider. Drag or click anywhere on the frame, use the arrow keys, and keep vertical page scroll on touch.",
+    useWhen: [
+      "You need Before After Slider with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "wave-reveal": {
+    overview: "Carries one screen into the next with a colourful wave: the card pulls toward the pressed button, a wave leaves from it and bends the screen as it passes, and its colour lingers on the edges. Vertical, horizontal or center.",
+    useWhen: [
+      "You need Wave Reveal with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "qr-code": {
+    overview: "A rounded-dot QR code on canvas that builds itself piece by piece. Dots and finder eyes fly in on curved paths, pop in behind a spreading ring, drop in behind a bar sweeping down, or rise as smoke and condense into place. Hiding plays the build backwards, and a press mid-build turns it around in place.",
+    useWhen: [
+      "You need QR Code with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "voice-note": {
+    overview: "A mic button that opens into a recording bar with a timer, a live waveform, discard and send. The bar springs out of the mic's circle to both sides, folds back into it on send, and the app owns the recording.",
+    useWhen: [
+      "You need Voice Note with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "context-meter": {
+    overview: "A pill with a ring that shows how much of a model's context window a chat uses. The pill itself morphs into a breakdown by segment with what is left, turns to warning and danger colors near the limit, and offers a Compact action. The app counts the tokens.",
+    useWhen: [
+      "You need Context Meter with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "flight-seat-map": {
+    overview: "3D aircraft cabin for picking seats on a booking: the floor tips away like a view down the aisle, every seat stands with a seatback, headrest, screen and tray, and taken seats show heads over the seatbacks. Rows, aisles, exit rows and skipped rows come from a layout prop, and a passenger's head pops up over the seat they pick while it reclines. Arrow keys move across the grid, and a summary totals the seat prices.",
+    useWhen: [
+      "You need Flight Seat Map with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "swipe-deck": {
+    overview: "A stack of cards to swipe left or right, like a dating or discovery app. The top card follows the pointer and tilts from where it was grabbed, with Like and Pass stamps fading in; past the threshold or on a fast flick it flies off with the release speed, while the cards behind lean forward and settle into place. Undo brings the last card back in from the side it left, and pass, undo and like buttons do the same from the keyboard.",
+    useWhen: [
+      "You need Swipe Deck with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "crash": {
+    overview: "A paper plane flies the multiplier up a curve through a speed field; a parachute opens where you cash out, and a crash tumbles the plane out of the sky.",
+    useWhen: [
+      "You need Crash Plane with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "mines": {
+    overview: "A mines board: pick tiles to find gems, each one raising the multiplier, and cash out before you hit a mine. Each gem you find is numbered in pick order, an odds ring shows the chance the next pick is safe, and the round's end reveals every tile in a ripple from your last pick before a ticket-stub result card rises with the outcome, stats and a miniature of your run. Distinct synthesized sounds for gems, streaks, mines and cash outs; keyboard playable, reduced-motion safe.",
+    useWhen: [
+      "You need Mines with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "plinko": {
+    overview: "A Plinko board where balls drop through rows of pegs, bounce left or right off each one and land in a slot. Pegs flash when hit, the slot pulses on landing, several balls can fall at once, and reduced motion lands a ball instantly.",
+    useWhen: [
+      "You need Plinko with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "slide-game": {
+    overview: "A slide game: set a bet and a target, then a reel of colour-coded multiplier cards races past two tabs at the center of the stage, turning in 3D as they pass, slows through the last few and clicks the round's result into place between them. Cards that would beat your target carry a pip, the tabs turn primary on a win and red on a miss, and recent rounds collect in a history strip. Server-decided results, optional tick and win sounds, reduced-motion safe.",
+    useWhen: [
+      "You need Slide with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "like-button": {
+    overview: "A heart toggle that pops, throws a ring of sparks and rolls its count up when liked, and drains back quietly when unliked.",
+    useWhen: [
+      "You need Like Button with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "bookmark-button": {
+    overview: "A save toggle that drops a filled ribbon into the bookmark from above, cuts a check into it and morphs the label to Saved.",
+    useWhen: [
+      "You need Bookmark Button with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "upvote-button": {
+    overview: "A vote toggle that fills with colour from the bottom as the arrow shoots out the top, a +1 floats away and the count rolls up.",
+    useWhen: [
+      "You need Upvote Button with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "copy-button": {
+    overview: "Copies text and confirms it: the pill tints, the icon blurs into a check that draws its stroke, and Copy morphs letter by letter into Copied.",
+    useWhen: [
+      "You need Copy Button with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "text-morph": {
+    overview: "Text that morphs between strings: shared letters glide into place while new ones spring up one by one and old ones drop away. For button states.",
+    useWhen: [
+      "You need Text Morph with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "follow-button": {
+    overview: "Follow in three beats: the pill closes into a circle with a spinner, a check draws itself in, then it opens into Following.",
+    useWhen: [
+      "You need Follow Button with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "star-rating": {
+    overview: "A star rating where a new score waves down the row: stars hop and fill in turn, the chosen one pops with sparks, and lowering it drains back.",
+    useWhen: [
+      "You need Star Rating with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "add-to-cart": {
+    overview: "An add to cart button that morphs into a quantity stepper: the pill resizes, minus and plus open out from the centre, and the count rolls.",
+    useWhen: [
+      "You need Add to Cart with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "delete-button": {
+    overview: "A bin button that opens into a cross and a tick to confirm, then a spinner while it deletes, then a drawn check with Deleted.",
+    useWhen: [
+      "You need Delete Button with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "download-button": {
+    overview: "A download where the whole button is the progress bar: colour sweeps across with drifting stripes, the label turns white as the fill passes, then it folds into a round check badge.",
+    useWhen: [
+      "You need Download Button with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "send-button": {
+    overview: "A send you can watch go: the paper plane winds up and takes off with a contrail, dots bounce while it sends, a check pops in, and the plane loops back.",
+    useWhen: [
+      "You need Send Button with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "refresh-button": {
+    overview: "Arrows that wind back, spin up into a breathing spinner arc, then coast to land upright and hand over to a check as Refresh morphs to Updated.",
+    useWhen: [
+      "You need Refresh Button with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "message-status": {
+    overview: "Delivery badges for chat: a progress ring closes into a check badge, a second badge slides out from behind it, and both fill blue when read.",
+    useWhen: [
+      "You need Message Status with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "notification-bell": {
+    overview: "A bell that swings from its top with ring waves and a lagging clapper; the badge pops from its shoulder, bumps on each new count, and tucks back in when read.",
+    useWhen: [
+      "You need Notification Bell with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "reaction-picker": {
+    overview: "A reaction button whose tray grows out of it in colour; the one you pick arcs onto the button, which catches it with a burst as the count rolls.",
+    useWhen: [
+      "You need Reaction Picker with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "share-button": {
+    overview: "A round share button that fans its actions out on an arc, names each on hover, and turns the chosen one into a check. You decide what each action does.",
+    useWhen: [
+      "You need Share Button with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "mute-toggle": {
+    overview: "A speaker that recoils as its waves fold back in and a slash cuts through it, then pumps the waves back out with a ripple on unmute.",
+    useWhen: [
+      "You need Mute Toggle with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "lock-toggle": {
+    overview: "A padlock whose shackle drops home with a knock as the body fills solid and the key turns, then pops up and swings open on unlock.",
+    useWhen: [
+      "You need Lock Toggle with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "poll-vote": {
+    overview: "A one-tap poll: your ring fills with a check, your bar leads a wave of bars to their shares, and the percentages and vote total count up.",
+    useWhen: [
+      "You need Poll Vote with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "status-icon": {
+    overview: "One status icon that morphs instead of swapping: a breathing arc spins while syncing, then sweeps on to close the ring, which fills green, amber or red as a white check, exclamation or cross draws in.",
+    useWhen: [
+      "You need Status Icon with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "confetti": {
+    overview: "Confetti for success moments, called like a toast: confetti() from any handler throws a burst from a button or a point, on one canvas that exists only while pieces fall.",
+    useWhen: [
+      "You need Confetti with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "click-burst": {
+    overview: "Wrap any clickable element and each click throws a small burst of stars and dots from the point you click: a moment of delight on a check, a like or a save.",
+    useWhen: [
+      "You need Click Burst with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "clap-button": {
+    overview: "A clap button with a count: each tap smacks the hands together, fans out a small burst of lines and kicks a springy +N streak bubble while the total rolls up; holding claps at a steady rate, and at the cap the hands shake instead.",
+    useWhen: [
+      "You need Clap Button with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "password-reveal": {
+    overview: "A password input whose eye morphs shut with lashes and springs back open, while each masked dot bursts and its letter bounces in left to right, then squashes back into a dot right to left on hide.",
+    useWhen: [
+      "You need Password Reveal with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "task-check": {
+    overview: "A to-do row whose round box pops full with a bouncy check and a ripple, then a wavy pen stroke strikes through the task text and springs straight as it dims, retracting faster on undo.",
+    useWhen: [
+      "You need Task Check with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "resend-button": {
+    overview: "A resend code button that is its own timer: a primary tint charges across the pill as the seconds roll down, then it turns solid with a spinning arrow, sends, and pops a check with Code sent.",
+    useWhen: [
+      "You need Resend Button with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "pin-button": {
+    overview: "A pin toggle: pinning lifts and leans the pin, then drops it into place with a bounce while a shadow grows under the tip, a ring pulses where it lands and the head fills; unpinning pops it up and back to the outline, faster.",
+    useWhen: [
+      "You need Pin Button with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "back-to-top": {
+    overview: "A round back to top button whose ring fills as you scroll; it springs in past a threshold, its arrow turns primary at the end, and on press the arrow launches up and out as the page scrolls smoothly to the top.",
+    useWhen: [
+      "You need Back To Top with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "sound-kit": {
+    overview: "Every beUI sound in one install, with the useSound hook and SoundProvider for app-wide volume and mute.",
+    useWhen: [
+      "You need Sound Kit with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "tap-sound": {
+    overview: "A fingertip on glass: a crisp contact, a small glass ring and a soft knock, for taps and plain clicks.",
+    useWhen: [
+      "You need Tap Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "press-sound": {
+    overview: "A physical button: a switch click over a soft thump and a little casing ring, for buttons.",
+    useWhen: [
+      "You need Press Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "type-sound": {
+    overview: "A keystroke with a click, a spring and a soft thock, at a little random pitch, for text fields, search and chat inputs.",
+    useWhen: [
+      "You need Type Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "select-sound": {
+    overview: "A crisp detent, like a dial clicking into a notch, for tabs, segmented controls and menu choices.",
+    useWhen: [
+      "You need Select Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "toggle-sound": {
+    overview: "A two-stage snap like a real switch, rising for on and falling for off, for switches and checkboxes.",
+    useWhen: [
+      "You need Toggle Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "open-sound": {
+    overview: "A soft rising whoosh that lands with a light glass touch, for menus, popovers and dialogs opening.",
+    useWhen: [
+      "You need Open Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "close-sound": {
+    overview: "A falling whoosh a little quicker than open, settling with a soft tap, for things closing.",
+    useWhen: [
+      "You need Close Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "navigate-sound": {
+    overview: "A quick airy slide, like a page passing under a hand, for moving between pages, steps or slides.",
+    useWhen: [
+      "You need Navigate Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "success-sound": {
+    overview: "Two soft mallet notes on a wooden bar, rising a fifth, for a saved or completed action.",
+    useWhen: [
+      "You need Success Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "error-sound": {
+    overview: "Two dull wooden knocks falling, each with a soft beat, for a failed action.",
+    useWhen: [
+      "You need Error Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "warning-sound": {
+    overview: "Two even taps on a small glass block, for a heads-up that needs a look.",
+    useWhen: [
+      "You need Warning Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "notify-sound": {
+    overview: "A single small struck bell with a slow shimmer, for a new message or toast.",
+    useWhen: [
+      "You need Notify Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "copy-sound": {
+    overview: "Two quick rising glass ticks, for copying to the clipboard.",
+    useWhen: [
+      "You need Copy Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "delete-sound": {
+    overview: "A short paper crumple that drops away, for removing or trashing an item.",
+    useWhen: [
+      "You need Delete Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "drop-sound": {
+    overview: "A soft thud with a small bounce, for dropping a dragged item into place.",
+    useWhen: [
+      "You need Drop Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "tick-sound": {
+    overview: "A tiny dry metal tick, for counters, sliders, pickers and loading steps.",
+    useWhen: [
+      "You need Tick Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "bell-sound": {
+    overview: "A resonant brass bell chime with rich natural partials, for alarms, timers and reminders.",
+    useWhen: [
+      "You need Bell Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "bubble-sound": {
+    overview: "A rounded liquid droplet pop, for incoming chat bubbles, reactions and comments.",
+    useWhen: [
+      "You need Bubble Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "burst-sound": {
+    overview: "A celebratory triple-pop sparkle, for rewards, confetti celebrations and level-ups.",
+    useWhen: [
+      "You need Burst Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "buzz-sound": {
+    overview: "A short low haptic buzz, for rejected input, validation errors or boundary collisions.",
+    useWhen: [
+      "You need Buzz Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "camera-sound": {
+    overview: "A two-stroke mechanical shutter click: an initial mirror-flip click and a second curtain strike.",
+    useWhen: [
+      "You need Camera Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "check-sound": {
+    overview: "A crisp tactile stroke and warm upward acoustic knock, for checking off a task.",
+    useWhen: [
+      "You need Check Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "chime-sound": {
+    overview: "A three-note ascending arpeggio on tuned bells, for milestones and completions.",
+    useWhen: [
+      "You need Chime Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "coin-sound": {
+    overview: "A bright metallic coin chime with a high contact ping and long ringing overtone.",
+    useWhen: [
+      "You need Coin Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "collapse-sound": {
+    overview: "An inward folding tone settling into a soft tap, for collapsing panels and closing drawers.",
+    useWhen: [
+      "You need Collapse Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "connect-sound": {
+    overview: "A positive two-step connection chord, for connecting integrations, wallets and devices.",
+    useWhen: [
+      "You need Connect Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "disconnect-sound": {
+    overview: "A gentle downward release pop, for unlinking accounts or disconnecting devices.",
+    useWhen: [
+      "You need Disconnect Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "dismiss-sound": {
+    overview: "A quick airy flick that drops away, for dismissing toasts and notifications.",
+    useWhen: [
+      "You need Dismiss Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "dock-sound": {
+    overview: "A cushioned magnetic dock thump, for pinning side panels and minimizing windows.",
+    useWhen: [
+      "You need Dock Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "expand-sound": {
+    overview: "A gentle blooming whoosh opening outward, for expanding accordions, cards and sheets.",
+    useWhen: [
+      "You need Expand Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "heart-sound": {
+    overview: "A warm two-beat acoustic pulse, for likes, favorites and bookmark interactions.",
+    useWhen: [
+      "You need Heart Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "lift-sound": {
+    overview: "A soft lift click with rising resonance, for picking up or starting to drag an item.",
+    useWhen: [
+      "You need Lift Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "lock-sound": {
+    overview: "A solid mechanical latch engaging with a tumbler click and deep lock body thump.",
+    useWhen: [
+      "You need Lock Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "ping-sound": {
+    overview: "A pure high crystalline bell ring, for mentions, badges and live activity alerts.",
+    useWhen: [
+      "You need Ping Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "pop-sound": {
+    overview: "A rounded bubbly pop sweeping quickly upward, for chips, badges and notifications.",
+    useWhen: [
+      "You need Pop Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "receive-sound": {
+    overview: "Two soft descending mallet notes, for incoming chat messages and replies.",
+    useWhen: [
+      "You need Receive Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "refresh-sound": {
+    overview: "A springy upward swirl with a soft release chime, for pull-to-refresh and feed updates.",
+    useWhen: [
+      "You need Refresh Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "reveal-sound": {
+    overview: "A soft upward glass flourish, for revealing hidden content, passwords and secret keys.",
+    useWhen: [
+      "You need Reveal Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "send-sound": {
+    overview: "An upward airy whoosh with a clean release tap, for sending messages and emails.",
+    useWhen: [
+      "You need Send Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "shutter-sound": {
+    overview: "A rapid mechanical aperture leaf snap with metallic body ring, for camera snapshots.",
+    useWhen: [
+      "You need Shutter Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "snap-sound": {
+    overview: "A sharp mechanical latch click, for magnets, grid snapping and docking into place.",
+    useWhen: [
+      "You need Snap Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "star-sound": {
+    overview: "A bright crystalline sparkle chime, for starring repositories and bookmarks.",
+    useWhen: [
+      "You need Star Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "swipe-sound": {
+    overview: "An airy whoosh with subtle friction contact, for gesture swipes, carousels and page turns.",
+    useWhen: [
+      "You need Swipe Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "switch-sound": {
+    overview: "A tactile hardware rocker switch with a double micro-click, for toggle switches.",
+    useWhen: [
+      "You need Switch Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "timer-sound": {
+    overview: "A dry hollow woodblock pulse, for countdown timers, metronomes and turn-counters.",
+    useWhen: [
+      "You need Timer Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "trash-sound": {
+    overview: "A hollow wooden-metallic drop with a short textured rustle, for discarding an item.",
+    useWhen: [
+      "You need Trash Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "unlock-sound": {
+    overview: "Two quick rising metal clicks, like a mechanical tumbler releasing, for unlocking.",
+    useWhen: [
+      "You need Unlock Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
+  "whisper-sound": {
+    overview: "An ultra-soft acoustic puff, for subtle hover hints, tooltips and micro-badges.",
+    useWhen: [
+      "You need Whisper Sound with smooth motion and copy-paste React source.",
+    ],
+    accessibility: "Respects prefers-reduced-motion and supports keyboard interaction where applicable.",
+    faq: [],
+  },
 };
 
 // New compositions share the catalog's concrete variant copy. Curated entries
