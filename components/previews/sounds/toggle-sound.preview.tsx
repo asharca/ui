@@ -1,9 +1,25 @@
 "use client";
 
+import { useState } from "react";
+import { useSound } from "@/lib/sound";
+import { toggleOffSound, toggleOnSound } from "@/lib/sounds/toggle";
+
 export function ToggleSoundPreview() {
+  const [on, setOn] = useState(false);
+  const playOn = useSound(toggleOnSound);
+  const playOff = useSound(toggleOffSound);
   return (
-    <div className="flex h-40 w-full items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center text-muted-foreground text-sm">
-      Toggle Sound — ready to import from `@/lib/sounds/toggle`.
-    </div>
+    <button
+      type="button"
+      aria-pressed={on}
+      onClick={() => {
+        if (on) playOff();
+        else playOn();
+        setOn(!on);
+      }}
+      className="inline-flex h-9 items-center rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+    >
+      {on ? "On" : "Off"}
+    </button>
   );
 }

@@ -1,9 +1,17 @@
 "use client";
 
+import { DownloadButton } from "@/components/motion/download-button";
+
 export function DownloadButtonPreview() {
   return (
-    <div className="flex h-40 w-full items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center text-muted-foreground text-sm">
-      Download Button — ready to import from `@/components/motion/download-button`.
-    </div>
+    <DownloadButton
+      onDownload={async (report) => {
+        // Replace with your download; report progress from 0 to 1.
+        for (let step = 1; step <= 10; step++) {
+          await new Promise((resolve) => setTimeout(resolve, 150));
+          report(step / 10);
+        }
+      }}
+    />
   );
 }

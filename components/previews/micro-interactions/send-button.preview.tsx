@@ -1,9 +1,14 @@
 "use client";
 
+import { SendButton } from "@/components/motion/send-button";
+
 export function SendButtonPreview() {
   return (
-    <div className="flex h-40 w-full items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center text-muted-foreground text-sm">
-      Send Button — ready to import from `@/components/motion/send-button`.
-    </div>
+    <SendButton
+      onSend={async () => {
+        // Replace with your request; Sending shows until it settles.
+        await new Promise((resolve) => setTimeout(resolve, 800));
+      }}
+    />
   );
 }

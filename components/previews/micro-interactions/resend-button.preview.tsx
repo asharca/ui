@@ -1,9 +1,7 @@
 "use client";
 
+import { ResendButton } from "@/components/motion/resend-button";
+
 export function ResendButtonPreview() {
-  return (
-    <div className="flex h-40 w-full items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center text-muted-foreground text-sm">
-      Resend Button — ready to import from `@/components/motion/resend-button`.
-    </div>
-  );
+  return <ResendButton onResend={() => fetch("/api/otp/resend", { method: "POST" })} />;
 }

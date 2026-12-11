@@ -1,9 +1,13 @@
 "use client";
 
+import { useSound } from "@/lib/sound";
+import { closeSound } from "@/lib/sounds/close";
+
 export function CloseSoundPreview() {
+  const play = useSound(closeSound);
   return (
-    <div className="flex h-40 w-full items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center text-muted-foreground text-sm">
-      Close Sound — ready to import from `@/lib/sounds/close`.
-    </div>
+    <button type="button" onClick={() => play()} className="inline-flex h-9 items-center rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted">
+      Close
+    </button>
   );
 }

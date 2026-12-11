@@ -1,9 +1,13 @@
 "use client";
 
+import { useSound } from "@/lib/sound";
+import { bubbleSound } from "@/lib/sounds/bubble";
+
 export function BubbleSoundPreview() {
+  const play = useSound(bubbleSound);
   return (
-    <div className="flex h-40 w-full items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center text-muted-foreground text-sm">
-      Bubble Sound — ready to import from `@/lib/sounds/bubble`.
-    </div>
+    <button type="button" onClick={() => play()} className="inline-flex h-9 items-center rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted">
+      Bubble
+    </button>
   );
 }

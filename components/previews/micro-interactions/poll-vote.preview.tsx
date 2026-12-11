@@ -1,9 +1,17 @@
 "use client";
 
+import { PollVote } from "@/components/motion/poll-vote";
+
+const OPTIONS = [
+  { id: "springs", label: "Springs", votes: 42 },
+  { id: "curves", label: "Easing curves", votes: 27 },
+  { id: "both", label: "Both, it depends", votes: 31 },
+];
+
 export function PollVotePreview() {
   return (
-    <div className="flex h-40 w-full items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center text-muted-foreground text-sm">
-      Poll Vote — ready to import from `@/components/motion/poll-vote`.
+    <div className="w-72">
+      <PollVote options={OPTIONS} />
     </div>
   );
 }

@@ -1,9 +1,19 @@
 "use client";
 
+import { ShareButton } from "@/components/motion/share-button";
+
+// The button shares nothing itself; each action calls this with its id
+// ("copy", "email" or "message"). Return a promise to show the check once
+// your share settles.
+async function share(_id: string) {
+  // Copy a link, open a composer or call your API here.
+}
+
 export function ShareButtonPreview() {
   return (
-    <div className="flex h-40 w-full items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center text-muted-foreground text-sm">
-      Share Button — ready to import from `@/components/motion/share-button`.
+    // The actions fan out above the button; leave room for them.
+    <div className="pt-20">
+      <ShareButton onAction={share} />
     </div>
   );
 }

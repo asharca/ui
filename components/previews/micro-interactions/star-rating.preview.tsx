@@ -1,9 +1,9 @@
 "use client";
 
+import { useState } from "react";
+import { StarRating } from "@/components/motion/star-rating";
+
 export function StarRatingPreview() {
-  return (
-    <div className="flex h-40 w-full items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center text-muted-foreground text-sm">
-      Star Rating — ready to import from `@/components/motion/star-rating`.
-    </div>
-  );
+  const [rating, setRating] = useState(0);
+  return <StarRating value={rating} onValueChange={setRating} size={28} />;
 }
