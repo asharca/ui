@@ -1,9 +1,24 @@
 "use client";
 
+import { useState } from "react";
+import { SlideGame } from "@/components/motion/slide-game";
+
 export function SlideGamePreview() {
+  const [profit, setProfit] = useState(0);
+
   return (
-    <div className="flex h-40 w-full items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center text-muted-foreground text-sm">
-      Slide — ready to import from `@/components/motion/slide-game`.
+    <div className="flex w-full max-w-3xl flex-col items-center gap-3">
+      <p className="text-sm text-muted-foreground tabular-nums">
+        Session profit{" "}
+        <span className="font-medium text-foreground">
+          {profit >= 0 ? "+" : "−"}${Math.abs(profit).toFixed(2)}
+        </span>
+      </p>
+      <SlideGame
+        onResult={(result, target, bet) =>
+          setProfit((value) => value + (result >= target ? bet * (target - 1) : -bet))
+        }
+      />
     </div>
   );
 }

@@ -1,9 +1,13 @@
 "use client";
 
+import { useSound } from "@/lib/sound";
+import { shutterSound } from "@/lib/sounds/shutter";
+
 export function ShutterSoundPreview() {
+  const play = useSound(shutterSound);
   return (
-    <div className="flex h-40 w-full items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center text-muted-foreground text-sm">
-      Shutter Sound — ready to import from `@/lib/sounds/shutter`.
-    </div>
+    <button type="button" onClick={() => play()} className="inline-flex h-9 items-center rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted">
+      Shutter
+    </button>
   );
 }

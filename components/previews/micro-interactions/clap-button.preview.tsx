@@ -1,9 +1,7 @@
 "use client";
 
+import { ClapButton } from "@/components/motion/clap-button";
+
 export function ClapButtonPreview() {
-  return (
-    <div className="flex h-40 w-full items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center text-muted-foreground text-sm">
-      Clap Button — ready to import from `@/components/motion/clap-button`.
-    </div>
-  );
+  return <ClapButton defaultCount={128} />;
 }

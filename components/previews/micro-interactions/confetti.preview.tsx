@@ -1,9 +1,12 @@
 "use client";
 
+import { Button } from "@/components/motion/button";
+import { confetti } from "@/components/motion/confetti";
+
 export function ConfettiPreview() {
   return (
-    <div className="flex h-40 w-full items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center text-muted-foreground text-sm">
-      Confetti — ready to import from `@/components/motion/confetti`.
-    </div>
+    <Button onClick={(event) => confetti({ origin: event.currentTarget })}>
+      Celebrate
+    </Button>
   );
 }

@@ -1,9 +1,13 @@
 "use client";
 
+import { useSound } from "@/lib/sound";
+import { refreshSound } from "@/lib/sounds/refresh";
+
 export function RefreshSoundPreview() {
+  const play = useSound(refreshSound);
   return (
-    <div className="flex h-40 w-full items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center text-muted-foreground text-sm">
-      Refresh Sound — ready to import from `@/lib/sounds/refresh`.
-    </div>
+    <button type="button" onClick={() => play()} className="inline-flex h-9 items-center rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted">
+      Refresh
+    </button>
   );
 }

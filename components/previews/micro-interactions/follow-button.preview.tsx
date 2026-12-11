@@ -1,9 +1,7 @@
 "use client";
 
+import { FollowButton } from "@/components/motion/follow-button";
+
 export function FollowButtonPreview() {
-  return (
-    <div className="flex h-40 w-full items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center text-muted-foreground text-sm">
-      Follow Button — ready to import from `@/components/motion/follow-button`.
-    </div>
-  );
+  return <FollowButton name="Maya Chen" />;
 }

@@ -1,9 +1,7 @@
 "use client";
 
+import { CopyButton } from "@/components/motion/copy-button";
+
 export function CopyButtonPreview() {
-  return (
-    <div className="flex h-40 w-full items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center text-muted-foreground text-sm">
-      Copy Button — ready to import from `@/components/motion/copy-button`.
-    </div>
-  );
+  return <CopyButton sound value="npx shadcn@latest add @beui/copy-button" showLabel />;
 }

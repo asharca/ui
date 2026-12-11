@@ -1,9 +1,19 @@
 "use client";
 
+import { useSound } from "@/lib/sound";
+import { typeSound } from "@/lib/sounds/type";
+
 export function TypeSoundPreview() {
+  const play = useSound(typeSound);
   return (
-    <div className="flex h-40 w-full items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center text-muted-foreground text-sm">
-      Type Sound — ready to import from `@/lib/sounds/type`.
-    </div>
+    <input
+      aria-label="Message"
+      placeholder="Type a message"
+      // One keystroke sound per printable key, Space and Backspace.
+      onKeyDown={(event) => {
+        if (event.key.length === 1 || event.key === "Backspace") play();
+      }}
+      className="h-9 w-64 rounded-full border border-border bg-card px-4 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+    />
   );
 }

@@ -1,9 +1,13 @@
 "use client";
 
+import { useSound } from "@/lib/sound";
+import { navigateSound } from "@/lib/sounds/navigate";
+
 export function NavigateSoundPreview() {
+  const play = useSound(navigateSound);
   return (
-    <div className="flex h-40 w-full items-center justify-center rounded-xl border border-border bg-card/60 p-6 text-center text-muted-foreground text-sm">
-      Navigate Sound — ready to import from `@/lib/sounds/navigate`.
-    </div>
+    <button type="button" onClick={() => play()} className="inline-flex h-9 items-center rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted">
+      Next page
+    </button>
   );
 }
